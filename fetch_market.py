@@ -9,6 +9,7 @@ FILE=ROOT/'market-data.json'
 TODAY=dt.datetime.now(ZoneInfo('Asia/Taipei')).date().isoformat()
 MARKET_URLS={'twse':'https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data','tpex':'https://www.tpex.org.tw/web/stock/aftertrading/otc_quotes_no1430/stk_wn1430_result.php?l=zh-tw&o=data&se=EW'}
 PE_URLS={'twse':'https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?response=open_data','tpex':'https://www.tpex.org.tw/web/stock/aftertrading/peratio_analysis/pera_result.php?l=zh-tw&o=data'}
+REVENUE_URLS={'twse':'https://openapi.twse.com.tw/v1/opendata/t187ap05_L','tpex':'https://mopsfin.twse.com.tw/opendata/t187ap05_O.csv'}
 NAV_URL='https://www.sitca.org.tw/MemberK0000/F/03/nav.csv'
 NAV_ISSUERS={'0050':('元大投信','https://www.yuantaetfs.com/tradeInfo/pcf/0050'), '00919':('群益投信','https://www.capitalfund.com.tw/etf/00919')}
 NAV_CODES={'0050','00919','00687B'}
@@ -48,13 +49,16 @@ def parse_market(m,text):
  return {'date':d,'rows':rows}
 def parse_pe(m,text):
  keys=('日期','證券代號','本益比') if m=='twse' else ('資料日期','股票代號','本益比')
- buckets={};eps={}
+ buckets={};eps={};stats={}
  for r in csv_rows(text):
   try:d=iso(r[keys[0]])
   except (KeyError,ValueError):continue
   c=str(r.get(keys[1],'')).strip();v=num(r.get(keys[2]))
   if re.fullmatch(r'[1-9]\d{3}',c):
    row=buckets.setdefault(d,{})
+   y=finite_num(r.get('殖利率(%)') if m=='twse' else r.get('殖利率'))
+   pb=num(r.get('股價淨值比'))
+   if y is not None and 0<=y<=100:stats.setdefault(d,{})[c]={'yield':round(y,2),'pb':pb}
    if v is not None and v<=1e5:
     row[c]=v
     cl=num(r.get('收盤價'))
@@ -62,7 +66,40 @@ def parse_pe(m,text):
  if not buckets:raise ValueError('No PE rows')
  d=max(buckets);rows=buckets[d]
  if len(rows)<300:raise ValueError('Incomplete PE')
- return {'date':d,'rows':rows,'eps':eps.get(d,{})}
+ return {'date':d,'rows':rows,'eps':eps.get(d,{}),'stats':stats.get(d,{})}
+
+def finite_num(s):
+ try:
+  v=float(str(s).strip().replace(',',''))
+  return v if math.isfinite(v) and abs(v)<1e15 else None
+ except (TypeError,ValueError):return None
+
+def parse_revenue(text):
+ buckets={}
+ source=json.loads(text) if text.lstrip().startswith('[') else csv_rows(text)
+ for r in source:
+  code=str(r.get('公司代號','')).strip()
+  if not re.fullmatch(r'[1-9]\d{3}',code):continue
+  raw=str(r.get('資料年月','')).strip()
+  if not re.fullmatch(r'\d{5}',raw):continue
+  try:
+   period=dt.date(int(raw[:3])+1911,int(raw[3:]),1).isoformat()
+   d=iso(r['出表日期'])
+  except (ValueError,KeyError):continue
+  if period>TODAY:continue
+  yoy=finite_num(r.get('營業收入-去年同月增減(%)'))
+  ytd=finite_num(r.get('累計營業收入-前期比較增減(%)'))
+  # A zero or missing year-ago denominator must not be called a growth rate.
+  if (finite_num(r.get('營業收入-去年當月營收')) or 0)<=0:yoy=None
+  if (finite_num(r.get('累計營業收入-去年累計營收')) or 0)<=0:ytd=None
+  if yoy is None or ytd is None:continue
+  buckets.setdefault(period,{})[code]={'month':round(yoy,2),'ytd':round(ytd,2),'industry':str(r.get('產業別','')).strip()[:60],'date':d}
+ if not buckets:raise ValueError('No revenue data')
+ period=max(buckets)
+ rows=buckets[period]
+ if len(rows)<300:raise ValueError('Incomplete revenue data')
+ return {'date':period,'rows':rows}
+
 def parse_nav(text):
  out={}
  for r in csv_rows(text):
@@ -100,8 +137,8 @@ def parse_public_forecast(code,html):
  raise ValueError('No usable forecast for this year')
 def main():
  data=json.loads(FILE.read_text()) if FILE.exists() else {'markets':{},'pe':{},'nav':{}}
- data.setdefault('forecast',{})
- jobs=[('forecast',c,lambda c=c:parse_public_forecast(c,download('https://www.cnyes.com/twstock/'+c+'/summary/overview'))) for c in FORECAST_SAMPLE_CODES]+[('markets',m,lambda m=m:parse_market(m,download(MARKET_URLS[m]))) for m in MARKET_URLS]+[('pe',m,lambda m=m:parse_pe(m,download(PE_URLS[m]))) for m in PE_URLS]+[('nav','all',lambda:parse_nav(download(NAV_URL)))]+[('nav',c,lambda c=c:issuer_nav(c,download(NAV_ISSUERS[c][1]))) for c in NAV_ISSUERS]
+ data.setdefault('forecast',{});data.setdefault('revenue',{})
+ jobs=[('revenue',m,lambda m=m:parse_revenue(download(REVENUE_URLS[m]))) for m in REVENUE_URLS]+[('forecast',c,lambda c=c:parse_public_forecast(c,download('https://www.cnyes.com/twstock/'+c+'/summary/overview'))) for c in FORECAST_SAMPLE_CODES]+[('markets',m,lambda m=m:parse_market(m,download(MARKET_URLS[m]))) for m in MARKET_URLS]+[('pe',m,lambda m=m:parse_pe(m,download(PE_URLS[m]))) for m in PE_URLS]+[('nav','all',lambda:parse_nav(download(NAV_URL)))]+[('nav',c,lambda c=c:issuer_nav(c,download(NAV_ISSUERS[c][1]))) for c in NAV_ISSUERS]
  successes=0
  with ThreadPoolExecutor(max_workers=7) as pool:
   futures=[(k,m,pool.submit(f)) for k,m,f in jobs]

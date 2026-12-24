@@ -5,11 +5,13 @@
 .quote{background:#11212d;border-radius:12px;padding:10px 12px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}.quote b{font-size:26px;font-variant-numeric:tabular-nums;color:var(--ink)}
 .estimate{padding:12px 0;border-top:1px solid var(--line)}.estimate.future{border-top:1px solid #527c72;background:#142f35;border-radius:10px;padding:12px;margin:5px 0 10px}.estimate h3{font-size:16px;margin:0}.estimate .metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0}.estimate .metric{border:0;padding:0}.estimate .metric b{font-size:clamp(20px,5.3vw,27px)}.estimate .metric:last-child b{color:var(--teal)}
 .estimate .detail{font-size:13px;color:var(--soft);overflow-wrap:anywhere}.estimate .gap{margin:4px 0;font-size:13px}.estimate details{margin-top:8px}.estimate summary{cursor:pointer;padding:6px 0}.scenario{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:5px 0}.scenario th,.scenario td{padding:6px 2px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.scenario th{color:var(--soft);font-weight:600}.scenario th:first-child,.scenario td:first-child{text-align:left}.scenario th:nth-child(1){width:23%}.forecast-editor{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.forecast-editor h3{font-size:17px;margin:0 0 6px}.section-note{font-size:13px;color:var(--soft)}.inline-source{font-size:13px}.badge{max-width:100%;overflow-wrap:anywhere}.quote small{text-align:right}.status-small{font-size:12px}.forecast-editor input[type=date]{min-width:0}.preview{background:#11212d;padding:10px;border-radius:8px;margin:10px 0}.future .badge{font-size:12px}.stock-foot{border-top:1px solid var(--line);padding-top:10px}.card{min-width:0}.scenario td{font-weight:600}.scenario tbody tr:nth-child(2){color:var(--teal)}
+
+.assessment{margin:10px 0;padding:10px 12px;border-radius:10px;background:#11212d;border-left:4px solid #8494a3}.assessment.pass{border-color:#8ae6cc}.assessment.watch{border-color:#ffd38a}.assessment.high{border-color:#ff9a8c}.assessment-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.assessment-title strong{font-size:17px}.assessment.pass strong{color:#8ae6cc}.assessment.watch strong{color:#ffd38a}.assessment.high strong{color:#ff9a8c}.assessment-reason{font-size:14px;margin:5px 0;color:var(--ink)}.assessment-details summary{cursor:pointer}.assessment-details ul{font-size:13px;color:var(--soft);padding-left:18px;margin:4px 0;line-height:1.6}
 </style>
 <main><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料</div><h1>台股價位觀察</h1><p class="muted">收盤價自動更新。個股同時比較歷史與未來估值；支援的 ETF 仍以基金淨值為參考。</p></header>
 <div class="bar"><div><h2>我的觀察清單</h2><div id="status" role="status" class="muted">正在準備行情…</div></div><div class="actions"><button id="refresh">更新行情</button><button class="primary" id="add">＋ 加入</button></div></div>
 <div class="bar"><div><small>從舊私人版匯出的 JSON 可在這裡匯入。資料僅存在本機。</small></div><button id="exportWatch" type="button">匯出清單</button> <button id="importWatch" type="button">匯入備份</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><div id="cards" class="cards"></div>
-<footer class="muted"><p>開啟或回到頁面時更新，留在頁面每 15 分鐘檢查。GitHub 每個交易日盤後更新公開行情；可能延遲，非盤中即時報價，關閉頁面不會提醒。法人預估僅使用已取得的公開樣本；沒有可用資料時以假設情境或手動 EPS 試算。</p><p>資料來源：<a href="https://data.gov.tw/dataset/11549">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/openapi/">證券櫃檯買賣中心</a>。公開法人預估盤後更新固定公開樣本（台積電、欣興、廣達、英業達、南茂），不傳送你的觀察清單。其他個股或無法取得時可使用成長率情境或手動 EPS；無法取得時使用有日期的前次資料或明確標示假設情境。資料較舊或取不到時會標示；等候同日財務資料時，保留近 7 日內的前次估值並暫停價差判定。</p><p>個股歷史估值採近四季 EPS；未來估值採有日期的公開法人資料、手動 EPS，或以歷史 EPS 為基礎的假設情境。情境不是法人預測；未來獲利不確定。價位僅供比較，不是買賣訊號；ETF 折價也不代表標的本身低估。觀察清單和估值存在目前瀏覽器，不寫入三本帳。</p></footer></main>
+<footer class="muted"><p>穩健初篩為獨立的保守參考規則（個股 15 倍本益比、20% 安全折讓），不覆蓋你原有估值。不包含完整財務體質、產業循環、重大事件或持股集中度分析；不是買賣指令。<a href="https://academy.twse.com.tw/article/4028e4f68c677ebf018c67c966500027">財報風險</a> · <a href="https://mops.twse.com.tw/">公開資訊觀測站</a> · <a href="https://academy.twse.com.tw/article/8a8221129e208e80019e77ef37bb0007">ETF折溢價</a>。</p><p>開啟或回到頁面時更新，留在頁面每 15 分鐘檢查。GitHub 每個交易日盤後更新公開行情；可能延遲，非盤中即時報價，關閉頁面不會提醒。法人預估僅使用已取得的公開樣本；沒有可用資料時以假設情境或手動 EPS 試算。</p><p>資料來源：<a href="https://data.gov.tw/dataset/11549">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/openapi/">證券櫃檯買賣中心</a>。公開法人預估盤後更新固定公開樣本（台積電、欣興、廣達、英業達、南茂），不傳送你的觀察清單。其他個股或無法取得時可使用成長率情境或手動 EPS；無法取得時使用有日期的前次資料或明確標示假設情境。資料較舊或取不到時會標示；等候同日財務資料時，保留近 7 日內的前次估值並暫停價差判定。</p><p>個股歷史估值採近四季 EPS；未來估值採有日期的公開法人資料、手動 EPS，或以歷史 EPS 為基礎的假設情境。情境不是法人預測；未來獲利不確定。價位僅供比較，不是買賣訊號；ETF 折價也不代表標的本身低估。觀察清單和估值存在目前瀏覽器，不寫入三本帳。</p></footer></main>
 <dialog id="editor"><div class="top"><h2 id="edit-title">加入觀察</h2><button id="close" type="button">關閉</button></div>
 <form id="form"><label>股票或 ETF 名稱／代號<input id="symbol" list="symbols" maxlength="45" autocomplete="off" required></label><datalist id="symbols"></datalist>
 <label>估值方式<select id="mode"><option value="autope">個股雙重估值（歷史＋未來）</option><option value="nav">自動試算（支援的 ETF）</option><option value="manual">自訂合理價與便宜價</option><option value="pe">每股盈餘 × 假設本益比</option><option value="yield">年配息 ÷ 目標殖利率</option></select></label>
@@ -166,12 +168,73 @@ function gapBoth(close,f,c,stale){
  const pct=x=>{const n=(x-close)/close*100;return (n>0?'+':'')+gapFormat.format(n)+'%'};
  return elt('p','gap','距合理價 '+pct(f)+' · 距便宜價 '+pct(c));
 }
+// Conservative screening rules: not a prediction or execution recommendation.
+const revenueKey=key+'-revenue-v1';
+let revenueFeeds=read(revenueKey)||{};
+function mergeRevenue(data){
+ for(const m of ['twse','tpex']){
+  const d=data?.[m];
+  if(!d||!validDate(d.date)||!d.date.endsWith('-01')||!d.rows||typeof d.rows!=='object'||Object.keys(d.rows).length<300||revenueFeeds[m]?.date>d.date)continue;
+  revenueFeeds[m]=d;
+ }
+ put(revenueKey,revenueFeeds);
+}
+const assessmentPct=n=>(n>0?'+':'')+gapFormat.format(n)+'%';
+function assessStock(w,p,stale,est,base){
+ const items=[];
+ if(!p||stale||!p.p)return {tone:'unknown',label:'資料待更新',why:'沒有確認最新可用收盤價，不判斷買進。',items};
+ if(!est?.eps||est.carried||est.date!==p.date)return {tone:'unknown',label:'暫不判斷',why:est?.reason||'尚無同日可用的正 EPS，不因股價低就視為便宜。',items};
+ const pe=peFeeds[p.market],stat=pe?.date===p.date?pe.stats?.[w.code]:null;
+ const rev=revenueFeeds[p.market],r=rev?.rows?.[w.code];
+ const usableRev=Boolean(r&&validDate(rev.date)&&dayAge(rev.date)<=75&&Number.isFinite(r.month)&&Number.isFinite(r.ytd)&&validDate(r.date));
+ const eps=est.eps,hist=eps*15,reference=hist*.8;
+ const pub=base?.kind==='published'&&!base.old&&Number.isFinite(base.eps)&&base.year===forecastYear();
+ const future=pub&&base.eps>0?base.eps*15*.8*.8:null;
+ const limit=future==null?reference:Math.min(reference,future);
+ items.push('近四季 EPS '+fmt.format(eps)+' 元；保守初篩本益比 15 倍、折讓 20%。');
+ items.push('初篩價 '+money(Math.round(limit*100)/100)+'（非個股實際內在價值）');
+ if(usableRev)items.push(rev.date.slice(0,7)+' 月營收年增 '+assessmentPct(r.month)+'；今年累計年增 '+assessmentPct(r.ytd)+'。');
+ else items.push('缺少近期正式月營收，不能確認營收趨勢。');
+ if(Number.isFinite(stat?.yield))items.push('官方股息殖利率 '+gapFormat.format(stat.yield)+'%（歷史資料，非未來配息承諾）。');
+ else items.push('缺少同日官方殖利率。');
+ if(pub)items.push('公開預估 EPS '+fmt.format(base.eps)+'（'+base.date+'）；未來估值另做 20% EPS 壓力試算。');
+ else items.push('未有新鮮公開未來 EPS；自行輸入或成長假設不作為已證實的獲利成長。');
+ if(pub&&base.eps<=0)return {tone:'high',label:'獲利風險，暫緩',why:'公開預估 EPS 不為正，需先查財報。',items};
+ if(pub&&base.eps<eps*.8)return {tone:'high',label:'獲利轉弱，暫緩',why:'公開未來 EPS 明顯低於近四季 EPS；請先查下滑原因。',items};
+ if(usableRev&&(/金融|保險/.test(r.industry)))return {tone:'watch',label:'金融股另行評估',why:'金融股須另看 ROE、資產品質與資本適足率；本益比與月營收不足以判斷。',items};
+ if(usableRev&&(r.ytd<=-10||(r.month<=-10&&r.ytd<0)))return {tone:'high',label:'營收轉弱，暫緩',why:'累計營收或近期營收明顯下降；即使價格便宜也不直接買。',items};
+ if(!usableRev||!Number.isFinite(stat?.yield))return {tone:'unknown',label:'基本面資料不足',why:'缺少營收或殖利率等資料，先不給正向買進評估。',items};
+ if(p.p>hist)return {tone:'high',label:'價格偏高，暫緩',why:'高於保守初篩合理價；不以預估成長理由追價。',items};
+ if(p.p>limit)return {tone:'watch',label:'繼續觀察',why:'尚未達到至少 20% 安全折讓的初篩價。',items};
+ if(r.month<0||r.ytd<0)return {tone:'watch',label:'價格達標，仍觀察',why:'營收趨勢並非全面正成長，請先檢查獲利與現金流。',items};
+ if(!pub)return {tone:'watch',label:'初步符合，待查財報',why:'價格與營收初步達標，但未來獲利尚無足夠公開資料。',items};
+ return {tone:'pass',label:'可列入分批評估',why:'價格、正 EPS、月營收及累計營收符合初篩，也通過公開預估的壓力試算；仍需查財報與持股比例。',items};
+}
+function assessETF(w,p,stale,n){
+ const items=[];
+ if(!p||stale||!n||!validDate(n.date)||n.date!==p.date)return {tone:'unknown',label:'淨值／價格待確認',why:'只有同日期淨值與收盤價才比較折溢價。',items};
+ const diff=(p.p/n.value-1)*100;
+ items.push(n.date+' 折溢價 '+assessmentPct(diff)+'；折價不代表成分股或債券本身低估。');
+ const risk={'0050':'台灣大型股ETF：留意台積電及產業集中度。','00919':'高股息ETF：留意成分股分布、配息來源和總報酬；配息可能變動。','00687B':'長天期美債ETF：留意利率、美元匯率與久期風險。'}[w.code];
+ if(risk)items.push(risk);
+ if(diff>1)return {tone:'high',label:'溢價偏高，先等等',why:'收盤價高於淨值超過 1%，先確認折溢價與流動性。',items};
+ if(diff< -3)return {tone:'watch',label:'折價較大，先查原因',why:'大幅折價不等同低估，先看流動性、時差及基金標的。',items};
+ return {tone:'watch',label:'可依配置評估',why:'目前未有明顯溢價；仍應評估標的估值與自身配置，不單憑折價分批買。',items};
+}
+function assessmentPanel(a){
+ const card=elt('section','assessment '+a.tone);
+ const caption=elt('div','assessment-title');caption.append(elt('small','','我的穩健初篩'),elt('strong','',a.label));card.append(caption,elt('p','assessment-reason',a.why));
+ if(a.items.length){const d=elt('details','assessment-details'),sum=elt('summary','','查看評估依據');d.append(sum);const ul=elt('ul','');a.items.forEach(x=>ul.append(elt('li','',x)));d.append(ul);card.append(d)}
+ return card;
+}
+
 function renderDual(w,p,stale,est){
  const a=elt('article','card'),top=elt('div','top');top.append(elt('h2','',w.name),elt('span','badge','雙重估值'));a.append(top);
  const quote=elt('div','quote'),left=elt('div',''),right=elt('small',stale?'stale':'');
  left.append(elt('small','','收盤價'),elt('b','',money(p?.p)));left.style.display='grid';
  right.textContent=p?p.date+' · '+(stale?'行情待更新':p.market==='twse'?'證交所':'櫃買中心'):'無收盤資料';
  quote.append(left,right);a.append(quote);
+ const base=futureEstimate(w,est);a.append(assessmentPanel(assessStock(w,p,stale,est,base)));
  const ratio=price(w.ratio)??15,discount=price(w.discount)??15;
  const hist=elt('section','estimate'),[hf,hc]=stockTargets(est?.eps,w);
  hist.append(elt('h3','','歷史估值｜近四季盈餘'),pairMetrics(hf,hc));
@@ -182,7 +245,7 @@ function renderDual(w,p,stale,est){
  }else hist.append(elt('p','detail',est?.reason||'暫無可用歷史 EPS'));
  const hg=gapBoth(p?.p,hf,hc,stale||est?.carried);if(hg)hist.append(hg);
  a.append(hist);
- const future=elt('section','estimate future'),base=futureEstimate(w,est),[ff,fc]=stockTargets(base?.eps,w);
+ const future=elt('section','estimate future'),[ff,fc]=stockTargets(base?.eps,w);
  future.append(elt('h3','',base.kind==='growth'?'未來估值｜假設情境':base.year?'未來估值｜'+base.year+' 年 EPS':'未來估值'));
  future.append(pairMetrics(ff,fc));
  if(base.kind==='growth'){
@@ -221,6 +284,9 @@ function render(){
   top.append(elt('span','badge '+(badge==='達便宜價'?'cheap':badge==='高於合理價'?'high':''),badge));a.append(top);
   for(const [label,val] of [['收盤價',p?.p],[((n||isStock)?'合理價（試算）':'合理價'),f],[((n||isStock)?'便宜價（試算）':'便宜價'),c]]){const d=elt('div','metric');d.append(elt('span','',label),elt('b','',money(val)));m.append(d)}
   a.append(m);
+  if(Object.hasOwn(navSeed,w.code))a.append(assessmentPanel(assessETF(w,p,stale,nav[w.code])));
+  else if(stockCode(w.code)){const e=stockEstimate(w,p);a.append(assessmentPanel(assessStock(w,p,stale,e,futureEstimate(w,e))));}
+  else a.append(assessmentPanel({tone:'unknown',label:'尚不支援自動初篩',why:'無足夠官方基本面／淨值資料，請自行查核商品特性。',items:[]}));
   if(n){
    const detail=elt('p','muted',n.date+' 淨值 '+money(n.value)+' · 折讓 '+(price(w.discount)??5)+'%'+(navOld?' · 日期較舊，暫不比較':'')+' · ');
    const link=elt('a','',n.source);link.href=n.url;detail.append(link);a.append(detail);
@@ -256,7 +322,7 @@ async function sync(){
    }else good[m]=false;
    if(p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&p.date<=clock()&&!(peFeeds[m]?.date>p.date)&&p.rows&&typeof p.rows==='object')peFeeds[m]=p;
   }
-  mergeNav(data.nav);mergeForecast(data.forecast);
+  mergeNav(data.nav);mergeForecast(data.forecast);mergeRevenue(data.revenue);
   put(ckey,markets);put(pkey,peFeeds);put(nkey,nav);
   const latest=Object.values(markets).map(m=>m.date).sort().at(-1);
   const ok=Object.keys(good).filter(m=>good[m]&&!old(markets[m].date)&&markets[m].date===latest).length;
