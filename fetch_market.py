@@ -1,6 +1,7 @@
 """Fetch public TWSE/TPEx/SITCA bulk daily data only. No user or watchlist data."""
 import csv, datetime as dt, io, json, math, pathlib, re, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from html import unescape
 from zoneinfo import ZoneInfo
 
 ROOT=pathlib.Path(__file__).resolve().parent
@@ -11,6 +12,10 @@ PE_URLS={'twse':'https://www.twse.com.tw/rwd/zh/afterTrading/BWIBBU_d?response=o
 NAV_URL='https://www.sitca.org.tw/MemberK0000/F/03/nav.csv'
 NAV_ISSUERS={'0050':('元大投信','https://www.yuantaetfs.com/tradeInfo/pcf/0050'), '00919':('群益投信','https://www.capitalfund.com.tw/etf/00919')}
 NAV_CODES={'0050','00919','00687B'}
+# Public source coverage is fixed; never determined by a visitor's local list.
+FORECAST_SAMPLE_CODES=('2330','3037','2382','2356','8150')
+FORECAST_YEAR=int(TODAY[:4])+(int(TODAY[5:7])>=10)
+
 def download(url):
  req=urllib.request.Request(url,headers={'User-Agent':'Taiwan closing-price watch (public data; daily fetch)','Accept':'text/csv,text/html,*/*'})
  with urllib.request.urlopen(req,timeout=35) as r:
@@ -77,9 +82,26 @@ def issuer_nav(code,text):
  v=num(v)
  if not v:raise ValueError('Invalid issuer NAV')
  return {'date':iso(d),'value':v}
+def parse_public_forecast(code,html):
+ if len(html)>4_000_000:raise ValueError('Forecast page too large')
+ flat=re.sub(r'<(?:script|style)\b[^>]*>[\s\S]*?</(?:script|style)\s*>|<!--[^>]*?-->|<[^>]*>',' ',html,flags=re.I)
+ flat=re.sub(r'\s+',' ',unescape(flat))
+ m=re.search(r'FactSet\s*對於近年的預估\s*EPS\s*做出預估中位數\s*[：:]',flat,re.I)
+ if not m:raise ValueError('No explicit public EPS forecast')
+ before=flat[max(0,m.start()-200):m.start()]
+ dates=list(re.finditer(r'(20\d{2})[\/-](\d{2})[\/-](\d{2})\s*更新',before))
+ if not dates or not re.search(r'預估\s*EPS',before):raise ValueError('No forecast date')
+ date=iso(''.join(dates[-1].groups()))
+ for y,v in re.findall(r'(20\d{2}|\d{2})\s*年\s*([+-]?\d+(?:\.\d+)?|--)\s*元',flat[m.end():m.end()+340]):
+  if int(y if len(y)==4 else '20'+y)!=FORECAST_YEAR:continue
+  if v=='--':break
+  eps=float(v)
+  if math.isfinite(eps) and abs(eps)<=1e5:return {'year':FORECAST_YEAR,'date':date,'eps':eps,'source':'鉅亨網／FactSet（預估中位數）','url':'https://www.cnyes.com/twstock/'+code}
+ raise ValueError('No usable forecast for this year')
 def main():
  data=json.loads(FILE.read_text()) if FILE.exists() else {'markets':{},'pe':{},'nav':{}}
- jobs=[('markets',m,lambda m=m:parse_market(m,download(MARKET_URLS[m]))) for m in MARKET_URLS]+[('pe',m,lambda m=m:parse_pe(m,download(PE_URLS[m]))) for m in PE_URLS]+[('nav','all',lambda:parse_nav(download(NAV_URL)))]+[('nav',c,lambda c=c:issuer_nav(c,download(NAV_ISSUERS[c][1]))) for c in NAV_ISSUERS]
+ data.setdefault('forecast',{})
+ jobs=[('forecast',c,lambda c=c:parse_public_forecast(c,download('https://www.cnyes.com/twstock/'+c+'/summary/overview'))) for c in FORECAST_SAMPLE_CODES]+[('markets',m,lambda m=m:parse_market(m,download(MARKET_URLS[m]))) for m in MARKET_URLS]+[('pe',m,lambda m=m:parse_pe(m,download(PE_URLS[m]))) for m in PE_URLS]+[('nav','all',lambda:parse_nav(download(NAV_URL)))]+[('nav',c,lambda c=c:issuer_nav(c,download(NAV_ISSUERS[c][1]))) for c in NAV_ISSUERS]
  successes=0
  with ThreadPoolExecutor(max_workers=7) as pool:
   futures=[(k,m,pool.submit(f)) for k,m,f in jobs]
@@ -89,7 +111,7 @@ def main():
     rows=new if m=='all' else {m:new}
     for key,n in rows.items():
      old=data[k].get(key,{})
-     if n['date']>=old.get('date',''):
+     if (k=='forecast' and old.get('year')!=n.get('year')) or n['date']>=old.get('date',''):
       data[k][key]=n
       if k in ('markets','pe'):successes+=1
       print(k,key,n['date'],len(n.get('rows',[])) or n.get('value',0))
