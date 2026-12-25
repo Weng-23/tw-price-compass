@@ -6,7 +6,7 @@
 .estimate{padding:12px 0;border-top:1px solid var(--line)}.estimate.future{border-top:1px solid #527c72;background:#142f35;border-radius:10px;padding:12px;margin:5px 0 10px}.estimate h3{font-size:16px;margin:0}.estimate .metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0}.estimate .metric{border:0;padding:0}.estimate .metric b{font-size:clamp(20px,5.3vw,27px)}.estimate .metric:last-child b{color:var(--teal)}
 .estimate .detail{font-size:13px;color:var(--soft);overflow-wrap:anywhere}.estimate .gap{margin:4px 0;font-size:13px}.estimate details{margin-top:8px}.estimate summary{cursor:pointer;padding:6px 0}.scenario{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:5px 0}.scenario th,.scenario td{padding:6px 2px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.scenario th{color:var(--soft);font-weight:600}.scenario th:first-child,.scenario td:first-child{text-align:left}.scenario th:nth-child(1){width:23%}.forecast-editor{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.forecast-editor h3{font-size:17px;margin:0 0 6px}.section-note{font-size:13px;color:var(--soft)}.inline-source{font-size:13px}.badge{max-width:100%;overflow-wrap:anywhere}.quote small{text-align:right}.status-small{font-size:12px}.forecast-editor input[type=date]{min-width:0}.preview{background:#11212d;padding:10px;border-radius:8px;margin:10px 0}.future .badge{font-size:12px}.stock-foot{border-top:1px solid var(--line);padding-top:10px}.card{min-width:0}.scenario td{font-weight:600}.scenario tbody tr:nth-child(2){color:var(--teal)}
 
-.assessment{margin:10px 0;padding:10px 12px;border-radius:10px;background:#11212d;border-left:4px solid #8494a3}.assessment.pass{border-color:#8ae6cc}.assessment.watch{border-color:#ffd38a}.assessment.high{border-color:#ff9a8c}.assessment-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.assessment-title strong{font-size:17px}.assessment.pass strong{color:#8ae6cc}.assessment.watch strong{color:#ffd38a}.assessment.high strong{color:#ff9a8c}.assessment-reason{font-size:14px;margin:5px 0;color:var(--ink)}.assessment-details summary{cursor:pointer}.assessment-details ul{font-size:13px;color:var(--soft);padding-left:18px;margin:4px 0;line-height:1.6}
+.assessment{margin:10px 0;padding:10px 12px;border-radius:10px;background:#11212d;border-left:4px solid #8494a3}.assessment.pass{border-color:#8ae6cc}.assessment.watch{border-color:#ffd38a}.assessment.high{border-color:#ff9a8c}.assessment-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.assessment-title strong{font-size:17px}.assessment.pass strong{color:#8ae6cc}.assessment.watch strong{color:#ffd38a}.assessment.high strong{color:#ff9a8c}.assessment-reason{font-size:14px;margin:5px 0;color:var(--ink)}.assessment-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px;padding:10px 0;border-block:1px solid var(--line)}.assessment-price{min-width:0;display:grid;gap:2px}.assessment-price small{font-size:12px}.assessment-price b{font-size:clamp(18px,4.9vw,23px);line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.assessment-price:last-child b{color:var(--teal)}.assessment-price-note{font-size:12px;color:var(--soft);margin:5px 0 7px}.assessment-details summary{cursor:pointer}.assessment-details ul{font-size:13px;color:var(--soft);padding-left:18px;margin:4px 0;line-height:1.6}
 </style>
 <main><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料</div><h1>台股價位觀察</h1><p class="muted">收盤價自動更新。個股同時比較歷史與未來估值；支援的 ETF 仍以基金淨值為參考。</p></header>
 <div class="bar"><div><h2>我的觀察清單</h2><div id="status" role="status" class="muted">正在準備行情…</div></div><div class="actions"><button id="refresh">更新行情</button><button class="primary" id="add">＋ 加入</button></div></div>
@@ -187,43 +187,58 @@ function assessStock(w,p,stale,est,base){
  const pe=peFeeds[p.market],stat=pe?.date===p.date?pe.stats?.[w.code]:null;
  const rev=revenueFeeds[p.market],r=rev?.rows?.[w.code];
  const usableRev=Boolean(r&&validDate(rev.date)&&dayAge(rev.date)<=75&&Number.isFinite(r.month)&&Number.isFinite(r.ytd)&&validDate(r.date));
- const eps=est.eps,hist=eps*15,reference=hist*.8;
+ const eps=est.eps,hist=eps*15;
  const pub=base?.kind==='published'&&!base.old&&Number.isFinite(base.eps)&&base.year===forecastYear();
- const future=pub&&base.eps>0?base.eps*15*.8*.8:null;
- const limit=future==null?reference:Math.min(reference,future);
+ const future=pub&&base.eps>0?base.eps*15*.8:null;
+ const fair=future==null?hist:Math.min(hist,future);
+ const limit=fair*.8;
+ const caution=usableRev&&(/金融|保險/.test(r.industry));
+ const valuation=pub&&base.eps<=0?null:{fair:Math.round(fair*100)/100,cheap:Math.round(limit*100)/100,close:p.p,kind:'stock',note:(future!==null&&future<hist?'取歷史估值與保守未來估值較低者':'近四季 EPS × 15 倍')+' · '+(caution?'金融股僅作粗略參考；':'')+'20% 安全折讓。'};
+ const answer=(tone,label,why)=>({tone,label,why,items,valuation});
  items.push('近四季 EPS '+fmt.format(eps)+' 元；保守初篩本益比 15 倍、折讓 20%。');
- items.push('初篩價 '+money(Math.round(limit*100)/100)+'（非個股實際內在價值）');
+ items.push(valuation?'初篩價 '+money(valuation.cheap)+'（非個股實際內在價值）':'公開預估獲利不為正，暫不給價。');
  if(usableRev)items.push(rev.date.slice(0,7)+' 月營收年增 '+assessmentPct(r.month)+'；今年累計年增 '+assessmentPct(r.ytd)+'。');
  else items.push('缺少近期正式月營收，不能確認營收趨勢。');
  if(Number.isFinite(stat?.yield))items.push('官方股息殖利率 '+gapFormat.format(stat.yield)+'%（歷史資料，非未來配息承諾）。');
  else items.push('缺少同日官方殖利率。');
  if(pub)items.push('公開預估 EPS '+fmt.format(base.eps)+'（'+base.date+'）；未來估值另做 20% EPS 壓力試算。');
  else items.push('未有新鮮公開未來 EPS；自行輸入或成長假設不作為已證實的獲利成長。');
- if(pub&&base.eps<=0)return {tone:'high',label:'獲利風險，暫緩',why:'公開預估 EPS 不為正，需先查財報。',items};
- if(pub&&base.eps<eps*.8)return {tone:'high',label:'獲利轉弱，暫緩',why:'公開未來 EPS 明顯低於近四季 EPS；請先查下滑原因。',items};
- if(usableRev&&(/金融|保險/.test(r.industry)))return {tone:'watch',label:'金融股另行評估',why:'金融股須另看 ROE、資產品質與資本適足率；本益比與月營收不足以判斷。',items};
- if(usableRev&&(r.ytd<=-10||(r.month<=-10&&r.ytd<0)))return {tone:'high',label:'營收轉弱，暫緩',why:'累計營收或近期營收明顯下降；即使價格便宜也不直接買。',items};
- if(!usableRev||!Number.isFinite(stat?.yield))return {tone:'unknown',label:'基本面資料不足',why:'缺少營收或殖利率等資料，先不給正向買進評估。',items};
- if(p.p>hist)return {tone:'high',label:'價格偏高，暫緩',why:'高於保守初篩合理價；不以預估成長理由追價。',items};
- if(p.p>limit)return {tone:'watch',label:'繼續觀察',why:'尚未達到至少 20% 安全折讓的初篩價。',items};
- if(r.month<0||r.ytd<0)return {tone:'watch',label:'價格達標，仍觀察',why:'營收趨勢並非全面正成長，請先檢查獲利與現金流。',items};
- if(!pub)return {tone:'watch',label:'初步符合，待查財報',why:'價格與營收初步達標，但未來獲利尚無足夠公開資料。',items};
- return {tone:'pass',label:'可列入分批評估',why:'價格、正 EPS、月營收及累計營收符合初篩，也通過公開預估的壓力試算；仍需查財報與持股比例。',items};
+ if(pub&&base.eps<=0)return answer('high','獲利風險，暫緩','公開預估 EPS 不為正，需先查財報。');
+ if(pub&&base.eps<eps*.8)return answer('high','獲利轉弱，暫緩','公開未來 EPS 明顯低於近四季 EPS；請先查下滑原因。');
+ if(usableRev&&(/金融|保險/.test(r.industry)))return answer('watch','金融股另行評估','金融股須另看 ROE、資產品質與資本適足率；本益比與月營收不足以判斷。');
+ if(usableRev&&(r.ytd<=-10||(r.month<=-10&&r.ytd<0)))return answer('high','營收轉弱，暫緩','累計營收或近期營收明顯下降；即使價格便宜也不直接買。');
+ if(!usableRev||!Number.isFinite(stat?.yield))return answer('unknown','基本面資料不足','缺少營收或殖利率等資料，先不給正向買進評估。');
+ if(p.p>fair)return answer('high','價格偏高，暫緩','高於保守初篩合理價；不以預估成長理由追價。');
+ if(p.p>limit)return answer('watch','繼續觀察','尚未達到至少 20% 安全折讓的初篩價。');
+ if(r.month<0||r.ytd<0)return answer('watch','價格達標，仍觀察','營收趨勢並非全面正成長，請先檢查獲利與現金流。');
+ if(!pub)return answer('watch','初步符合，待查財報','價格與營收初步達標，但未來獲利尚無足夠公開資料。');
+ return answer('pass','可列入分批評估','價格、正 EPS、月營收及累計營收符合初篩，也通過公開預估的壓力試算；仍需查財報與持股比例。');
 }
 function assessETF(w,p,stale,n){
  const items=[];
  if(!p||stale||!n||!validDate(n.date)||n.date!==p.date)return {tone:'unknown',label:'淨值／價格待確認',why:'只有同日期淨值與收盤價才比較折溢價。',items};
  const diff=(p.p/n.value-1)*100;
+ const valuation={fair:Math.round(n.value*100)/100,cheap:Math.round(n.value*.95*100)/100,close:p.p,kind:'etf',note:'同日基金淨值與 5% 折價參考，非內在價值。'};
+ const answer=(tone,label,why)=>({tone,label,why,items,valuation});
  items.push(n.date+' 折溢價 '+assessmentPct(diff)+'；折價不代表成分股或債券本身低估。');
  const risk={'0050':'台灣大型股ETF：留意台積電及產業集中度。','00919':'高股息ETF：留意成分股分布、配息來源和總報酬；配息可能變動。','00687B':'長天期美債ETF：留意利率、美元匯率與久期風險。'}[w.code];
  if(risk)items.push(risk);
- if(diff>1)return {tone:'high',label:'溢價偏高，先等等',why:'收盤價高於淨值超過 1%，先確認折溢價與流動性。',items};
- if(diff< -3)return {tone:'watch',label:'折價較大，先查原因',why:'大幅折價不等同低估，先看流動性、時差及基金標的。',items};
- return {tone:'watch',label:'可依配置評估',why:'目前未有明顯溢價；仍應評估標的估值與自身配置，不單憑折價分批買。',items};
+ if(diff>1)return answer('high','溢價偏高，先等等','收盤價高於淨值超過 1%，先確認折溢價與流動性。');
+ if(diff< -3)return answer('watch','折價較大，先查原因','大幅折價不等同低估，先看流動性、時差及基金標的。');
+ return answer('watch','可依配置評估','目前未有明顯溢價；仍應評估標的估值與自身配置，不單憑折價分批買。');
 }
 function assessmentPanel(a){
  const card=elt('section','assessment '+a.tone);
  const caption=elt('div','assessment-title');caption.append(elt('small','','我的穩健初篩'),elt('strong','',a.label));card.append(caption,elt('p','assessment-reason',a.why));
+ if(a.valuation){
+  const v=a.valuation,prices=elt('div','assessment-prices');
+  for(const [label,amount] of [[v.kind==='etf'?'淨值參考':'我的合理價',v.fair],[v.kind==='etf'?'5% 折價參考':'我的便宜價',v.cheap]]){
+   const cell=elt('div','assessment-price');cell.append(elt('small','',label),elt('b','',money(amount)));prices.append(cell);
+  }
+  card.append(prices,elt('p','assessment-price-note',v.note));
+  const g=targetGap(v.close,v.cheap,false);
+  if(g&&v.kind==='stock')card.append(elt('p','assessment-reason',g));
+ }
  if(a.items.length){const d=elt('details','assessment-details'),sum=elt('summary','','查看評估依據');d.append(sum);const ul=elt('ul','');a.items.forEach(x=>ul.append(elt('li','',x)));d.append(ul);card.append(d)}
  return card;
 }
