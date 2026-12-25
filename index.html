@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101b25"><title>台股價位觀察</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101b25"><meta name="app-auto-version" content="1"><title>台股價位觀察</title>
 <style>
 :root{color-scheme:dark;--bg:#101b25;--card:#182a38;--ink:#f3f6f8;--soft:#b3c5d2;--teal:#8ae6cc;--line:#395163}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(100% - 30px,880px);margin:28px auto 76px}h1{font-size:clamp(30px,6vw,48px);margin:0;letter-spacing:.025em}h2{font-size:19px;margin:0}p{margin:.45rem 0}small,summary,.muted{color:var(--soft);font-size:14px}a{color:var(--teal)}.stamp{color:var(--teal);font-size:14px;font-weight:800}.hero{padding:10px 0 21px}.bar,.top,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{padding:14px 0;border-top:1px solid var(--line)}button,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}button{background:#234254;color:var(--ink);font-weight:700;cursor:pointer}button.primary{background:var(--teal);color:#112b2d;border-color:transparent}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}.cards{display:grid;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.metric{min-width:0;border-top:1px solid var(--line);padding-top:8px}.metric span{display:block;color:var(--soft);font-size:14px}.metric b{font-size:clamp(14px,4.2vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:normal;word-break:keep-all;letter-spacing:-.025em}.badge{background:#314456;color:#f0f4f5;border-radius:999px;padding:4px 9px;font-size:14px}.cheap{background:#174e46;color:#a8f7df}.high{background:#594238;color:#ffdbc2}.stale{color:#ffcf9e}.gap{font-size:14px;font-weight:700;margin:.2rem 0 .75rem;color:var(--ink)}.gap-reached{color:var(--teal)}form label{display:grid;gap:4px;margin:10px 0}input,select{background:var(--bg);color:var(--ink);width:100%}dialog{width:min(100% - 24px,520px);max-height:90dvh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px}dialog::backdrop{background:#000a}footer{margin:20px 0}.line{margin-top:12px}.danger{color:#ffe1d3}.hidden,[hidden]{display:none!important}@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
@@ -10,6 +10,7 @@
 </style>
 <main><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料</div><h1>台股價位觀察</h1><p class="muted">收盤價自動更新。智慧估值提供分產業合理區間及安全折讓，另保留原有歷史與未來估值；支援的 ETF 仍以基金淨值為參考。</p></header>
 <div class="bar"><div><h2>我的觀察清單</h2><div id="status" role="status" class="muted">正在準備行情…</div></div><div class="actions"><button id="refresh">更新行情</button><button class="primary" id="add">＋ 加入</button></div></div>
+<div class="bar"><small id="version-state" role="status" class="muted">自動檢查程式新版</small><button type="button" id="version-check">檢查新版</button></div>
 <div class="bar"><div><small>從舊私人版匯出的 JSON 可在這裡匯入。資料僅存在本機。</small></div><button id="exportWatch" type="button">匯出清單</button> <button id="importWatch" type="button">匯入備份</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><div id="cards" class="cards"></div>
 <footer class="muted"><p>智慧估值依產業與公開資料選擇成長、循環、金融或一般股試算；倍數為明示假設、非歷史倍數校準，不覆蓋你原有估值。不包含完整財務體質、產業循環、重大事件或持股集中度分析；不是買賣指令。<a href="https://academy.twse.com.tw/article/4028e4f68c677ebf018c67c966500027">財報風險</a> · <a href="https://mops.twse.com.tw/">公開資訊觀測站</a> · <a href="https://academy.twse.com.tw/article/8a8221129e208e80019e77ef37bb0007">ETF折溢價</a>。</p><p>開啟或回到頁面時更新，留在頁面每 15 分鐘檢查。GitHub 每個交易日盤後更新公開行情；可能延遲，非盤中即時報價，關閉頁面不會提醒。法人預估僅使用已取得的公開樣本；沒有可用資料時以假設情境或手動 EPS 試算。</p><p>資料來源：<a href="https://data.gov.tw/dataset/11549">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/openapi/">證券櫃檯買賣中心</a>。公開法人預估盤後更新固定公開樣本（台積電、欣興、廣達、英業達、南茂），不傳送你的觀察清單。其他個股或無法取得時可使用成長率情境或手動 EPS；無法取得時使用有日期的前次資料或明確標示假設情境。資料較舊或取不到時會標示；等候同日財務資料時，保留近 7 日內的前次估值並暫停價差判定。</p><p>個股歷史估值採近四季 EPS；未來估值採有日期的公開法人資料、手動 EPS，或以歷史 EPS 為基礎的假設情境。情境不是法人預測；未來獲利不確定。價位僅供比較，不是買賣訊號；ETF 折價也不代表標的本身低估。觀察清單和估值存在目前瀏覽器，不寫入三本帳。</p></footer></main>
 <dialog id="editor"><div class="top"><h2 id="edit-title">加入觀察</h2><button id="close" type="button">關閉</button></div>
@@ -520,5 +521,73 @@ $('backupFile').onchange=async e=>{
  }catch(err){$('status').textContent='沒有匯入：'+String(err.message||err)}
 };
 
-mergeNav(read(nkey));render();sync();
+// The version fingerprint is captured BEFORE rendering user data. Only the public HTML is requested.
+function releaseSignature(doc){
+ const parts=[];
+ for(const node of doc.querySelectorAll('meta[name="app-auto-version"],style,main,dialog,script')){
+  parts.push(node.tagName, node.tagName==='SCRIPT'||node.tagName==='STYLE'?node.textContent:node.outerHTML);
+ }
+ return parts.join('\u001e');
+}
+function releaseHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0');}
+function initVersionUpdates(){
+ if(typeof DOMParser==='undefined'||typeof location==='undefined'||!document.querySelectorAll)return;
+ const initial=releaseSignature(document),currentHash=releaseHash(initial),guardKey=key+'-version-reload';
+ const status=$('version-state'),button=$('version-check');
+ let checking=false,lastCheck=0,pendingHash=null,importing=false,lastAction=0,reloading=false,pickerId=0;
+ const busy=()=>document.hidden||$('editor').open||importing||Date.now()-lastAction<1800;
+ const show=(s)=>{status.textContent=s};
+ const navigate=()=>{
+  if(!pendingHash||reloading||busy())return;
+  const url=new URL(location.href),previous=read(guardKey);
+  // A stale CDN response after navigation must never trigger an endless reload loop.
+  if(url.searchParams.get('appv')===pendingHash || (previous?.hash===pendingHash&&Date.now()-previous.at<120000)){
+   show('新版尚未載入，稍後可再點檢查新版');return;
+  }
+  reloading=true;put(guardKey,{hash:pendingHash,at:Date.now()});
+  show('有新版，正在重新載入…');
+  url.searchParams.set('appv',pendingHash);url.searchParams.set('_reload',String(Date.now()));
+  // Same origin/path and storage area, no watchlist or personal content sent.
+  try{location.replace(url.href)}catch{reloading=false;show('無法自動載入，請重新開啟 App')}
+ };
+ async function checkVersion(force=false){
+  if(reloading||document.hidden||checking)return;
+  if(pendingHash&&!force){navigate();return;}
+  if(!force&&Date.now()-lastCheck<20000)return;
+  checking=true;lastCheck=Date.now();
+  if(force)show('正在檢查程式版本…');
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),10000);
+  try{
+   const u=new URL('./index.html',location.href);u.searchParams.set('_check',String(Date.now()));
+   const response=await fetch(u.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!response.ok||!response.headers.get('content-type')?.includes('text/html'))throw Error('not html');
+   const html=await response.text();if(html.length<1000||html.length>2000000)throw Error('unexpected size');
+   const next=new DOMParser().parseFromString(html,'text/html');
+   if(next.title!=='台股價位觀察'||!next.querySelector('meta[name="app-auto-version"]')||!next.getElementById('cards')||!next.getElementById('editor'))throw Error('unexpected page');
+   const remote=releaseSignature(next);
+   if(remote===initial){pendingHash=null;show('程式版本 '+currentHash.slice(0,6)+' · 已是最新版');return;}
+   pendingHash=releaseHash(remote);
+   if(force){const url=new URL(location.href);if(url.searchParams.get('appv')===pendingHash){url.searchParams.delete('appv');url.searchParams.delete('_reload');try{history.replaceState(null,'',url.href)}catch{}}try{localStorage.removeItem(guardKey)}catch{}}
+   show('偵測到新版，編輯完成後自動載入');navigate();
+  }catch{if(!pendingHash)show('程式版本 '+currentHash.slice(0,6)+' · 暫無法檢查新版');}
+  finally{clearTimeout(timeout);checking=false;}
+ }
+ button.onclick=()=>void checkVersion(true);
+ document.addEventListener('pointerdown',()=>{lastAction=Date.now()},{passive:true});
+ document.addEventListener('keydown',()=>{lastAction=Date.now()});
+ // File picker/restore remains protected until its actual operation completes.
+ const input=$('backupFile'),importButton=$('importWatch'),previousClick=importButton.onclick,previousChange=input.onchange;
+ importButton.onclick=e=>{importing='picker';pickerId++;lastAction=Date.now();previousClick.call(importButton,e)};
+ input.onchange=async e=>{importing='reading';try{await previousChange.call(input,e)}finally{importing=false;lastAction=Date.now()}};
+ input.addEventListener('cancel',()=>{importing=false;lastAction=Date.now()});
+ function onResume(){if(document.hidden)return;const id=pickerId; if(importing==='picker')setTimeout(()=>{if(importing==='picker'&&pickerId===id&&!document.hidden){importing=false;lastAction=Date.now();}},3000);void checkVersion();}
+ document.addEventListener('visibilitychange',onResume);
+ window.addEventListener('pageshow',onResume);
+ window.addEventListener('focus',onResume);
+ $('editor').addEventListener('close',()=>{lastAction=Date.now();if(pendingHash)show('新版就緒，稍候自動載入')});
+ setInterval(()=>{if(!document.hidden){if(pendingHash)navigate();else if(Date.now()-lastCheck>60000)void checkVersion()}},2500);
+ show('程式版本 '+currentHash.slice(0,6)+' · 自動檢查新版');void checkVersion();
+}
+
+initVersionUpdates();mergeNav(read(nkey));render();sync();
 </script></html>
