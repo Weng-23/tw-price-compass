@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101b25"><meta name="app-auto-version" content="1"><title>台股價位觀察</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101b25"><meta name="app-auto-version" content="11"><title>台股價位觀察</title>
 <style>
 :root{color-scheme:dark;--bg:#101b25;--card:#182a38;--ink:#f3f6f8;--soft:#b3c5d2;--teal:#8ae6cc;--line:#395163}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(100% - 30px,880px);margin:28px auto 76px}h1{font-size:clamp(30px,6vw,48px);margin:0;letter-spacing:.025em}h2{font-size:19px;margin:0}p{margin:.45rem 0}small,summary,.muted{color:var(--soft);font-size:14px}a{color:var(--teal)}.stamp{color:var(--teal);font-size:14px;font-weight:800}.hero{padding:10px 0 21px}.bar,.top,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{padding:14px 0;border-top:1px solid var(--line)}button,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}button{background:#234254;color:var(--ink);font-weight:700;cursor:pointer}button.primary{background:var(--teal);color:#112b2d;border-color:transparent}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}.cards{display:grid;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.metric{min-width:0;border-top:1px solid var(--line);padding-top:8px}.metric span{display:block;color:var(--soft);font-size:14px}.metric b{font-size:clamp(14px,4.2vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:normal;word-break:keep-all;letter-spacing:-.025em}.badge{background:#314456;color:#f0f4f5;border-radius:999px;padding:4px 9px;font-size:14px}.cheap{background:#174e46;color:#a8f7df}.high{background:#594238;color:#ffdbc2}.stale{color:#ffcf9e}.gap{font-size:14px;font-weight:700;margin:.2rem 0 .75rem;color:var(--ink)}.gap-reached{color:var(--teal)}form label{display:grid;gap:4px;margin:10px 0}input,select{background:var(--bg);color:var(--ink);width:100%}dialog{width:min(100% - 24px,520px);max-height:90dvh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px}dialog::backdrop{background:#000a}footer{margin:20px 0}.line{margin-top:12px}.danger{color:#ffe1d3}.hidden,[hidden]{display:none!important}@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
@@ -7,15 +7,30 @@
 .estimate .detail{font-size:13px;color:var(--soft);overflow-wrap:anywhere}.estimate .gap{margin:4px 0;font-size:13px}.estimate details{margin-top:8px}.estimate summary{cursor:pointer;padding:6px 0}.scenario{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;margin:5px 0}.scenario th,.scenario td{padding:6px 2px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.scenario th{color:var(--soft);font-weight:600}.scenario th:first-child,.scenario td:first-child{text-align:left}.scenario th:nth-child(1){width:23%}.forecast-editor{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.forecast-editor h3{font-size:17px;margin:0 0 6px}.section-note{font-size:13px;color:var(--soft)}.inline-source{font-size:13px}.badge{max-width:100%;overflow-wrap:anywhere}.quote small{text-align:right}.status-small{font-size:12px}.forecast-editor input[type=date]{min-width:0}.preview{background:#11212d;padding:10px;border-radius:8px;margin:10px 0}.future .badge{font-size:12px}.stock-foot{border-top:1px solid var(--line);padding-top:10px;justify-content:flex-end}.card{min-width:0}.scenario td{font-weight:600}.scenario tbody tr:nth-child(2){color:var(--teal)}
 
 .assessment{margin:10px 0;padding:10px 12px;border-radius:10px;background:#11212d;border-left:4px solid #8494a3}.assessment.pass{border-color:#8ae6cc}.assessment.watch{border-color:#ffd38a}.assessment.high{border-color:#ff9a8c}.assessment-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.assessment-title strong{font-size:17px}.assessment.pass strong{color:#8ae6cc}.assessment.watch strong{color:#ffd38a}.assessment.high strong{color:#ff9a8c}.assessment-reason{font-size:14px;margin:5px 0;color:var(--ink)}.assessment-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 4px;padding:10px 0;border-block:1px solid var(--line)}.assessment-price{min-width:0;display:grid;gap:2px}.assessment-price small{font-size:12px}.assessment-price b{font-size:clamp(18px,4.9vw,23px);line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.assessment-price:last-child b{color:var(--teal)}.assessment-price-note{font-size:12px;color:var(--soft);margin:5px 0 7px}.assessment-details summary{cursor:pointer}.assessment-details ul{font-size:13px;color:var(--soft);padding-left:18px;margin:4px 0;line-height:1.6}
+
+.cycle-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.cycle-fields label{min-width:0}
 </style>
-<main><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料</div><h1>台股價位觀察</h1><p class="muted">收盤價自動更新。只顯示智慧估值、合理區間與便宜價；支援的 ETF 以基金淨值為參考。</p></header>
+<main><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料 · 第 11 版</div><h1>台股價位觀察</h1><p class="muted">收盤價自動更新。只顯示智慧估值、合理區間與便宜價；支援的 ETF 以基金淨值為參考。</p></header>
 <div class="bar"><div><h2>我的觀察清單</h2><div id="status" role="status" class="muted">正在準備行情…</div></div><div class="actions"><button id="refresh">更新行情</button><button class="primary" id="add">＋ 加入</button></div></div>
-<div class="bar"><small id="version-state" role="status" class="muted">自動檢查程式新版</small><button type="button" id="version-check">檢查新版</button></div>
+<div class="bar"><small id="version-state" role="status" class="muted">第 11 版 · 自動檢查程式新版</small><button type="button" id="version-check">檢查新版</button></div>
 <div class="bar"><div><small>從舊私人版匯出的 JSON 可在這裡匯入。資料僅存在本機。</small></div><button id="exportWatch" type="button">匯出清單</button> <button id="importWatch" type="button">匯入備份</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><div id="cards" class="cards"></div>
-<footer class="muted"><p>智慧估值依產業與公開資料選擇成長、循環、金融或一般股試算；倍數為明示假設、非歷史倍數校準，原本自訂估值設定仍保留，但不顯示於清單。不包含完整財務體質、產業循環、重大事件或持股集中度分析；不是買賣指令。<a href="https://academy.twse.com.tw/article/4028e4f68c677ebf018c67c966500027">財報風險</a> · <a href="https://mops.twse.com.tw/">公開資訊觀測站</a> · <a href="https://academy.twse.com.tw/article/8a8221129e208e80019e77ef37bb0007">ETF折溢價</a>。</p><p>開啟或回到頁面時更新，留在頁面每 15 分鐘檢查。GitHub 每個交易日盤後更新公開行情；可能延遲，非盤中即時報價，關閉頁面不會提醒。法人預估僅使用已取得的公開樣本；資料不足時標示，循環股可補填年度 EPS。</p><p>資料來源：<a href="https://data.gov.tw/dataset/11549">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/openapi/">證券櫃檯買賣中心</a>。公開法人預估盤後更新固定公開樣本（台積電、欣興、廣達、英業達、南茂），不傳送你的觀察清單。成長型智慧估值只採近期公開法人預估；無資料不把假設當成已證實的獲利。資料較舊或取不到時會標示；等候同日財務資料時，保留近 7 日內的前次估值並暫停價差判定。</p><p>智慧估值屬情境試算，未來獲利不確定。價位僅供比較，不是買賣訊號；ETF 折價也不代表標的本身低估。觀察清單和估值存在目前瀏覽器，不寫入三本帳。</p></footer></main>
+<footer class="muted"><p>智慧估值依產業與公開資料選擇成長、景氣循環、金融或一般股試算；循環股採 3～5 年常態 EPS、歷史／同業倍數與財務風險折讓（缺資料時使用明示假設），原本自訂估值設定仍保留，但不顯示於清單。財務風險檢查包括負債比率、營業現金流、配息及獲利波動；仍非完整財務分析，不是買賣指令。<a href="https://academy.twse.com.tw/article/4028e4f68c677ebf018c67c966500027">財報風險</a> · <a href="https://mops.twse.com.tw/">公開資訊觀測站</a> · <a href="https://academy.twse.com.tw/article/8a8221129e208e80019e77ef37bb0007">ETF折溢價</a>。</p><p>開啟或回到頁面時更新，留在頁面每 15 分鐘檢查。GitHub 每個交易日盤後更新公開行情；可能延遲，非盤中即時報價，關閉頁面不會提醒。法人預估僅使用已取得的公開樣本；資料不足時標示，循環股可補填年度 EPS。</p><p>資料來源：<a href="https://data.gov.tw/dataset/11549">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/openapi/">證券櫃檯買賣中心</a>。公開法人預估盤後更新固定公開樣本（台積電、欣興、廣達、英業達、南茂），不傳送你的觀察清單。成長型智慧估值只採近期公開法人預估；無資料不把假設當成已證實的獲利。資料較舊或取不到時會標示；等候同日財務資料時，保留近 7 日內的前次估值並暫停價差判定。</p><p>智慧估值屬情境試算，未來獲利不確定。價位僅供比較，不是買賣訊號；ETF 折價也不代表標的本身低估。觀察清單和估值存在目前瀏覽器，不寫入三本帳。</p></footer></main>
 <dialog id="editor"><div class="top"><h2 id="edit-title">加入觀察</h2><button id="close" type="button">關閉</button></div>
 <form id="form"><label>股票或 ETF 名稱／代號<input id="symbol" list="symbols" maxlength="45" autocomplete="off" required></label><datalist id="symbols"></datalist>
-<details id="smart-editor" class="forecast-editor"><summary>智慧估值設定（選填）</summary><label>估值類型<select id="smart-model"><option value="auto">自動判斷</option><option value="growth">成長情境（需公開 EPS）</option><option value="cycle">循環股（三年平均 EPS）</option><option value="stable">一般股（近四季 EPS）</option></select></label><p class="section-note">循環股可補填最近三個已完成年度的基本 EPS，虧損請填負數；選填，留白優先使用已驗證樣本。金融股仍使用淨值模型。自填資料不等同官方資料。</p><label><span id="annual-label-0"></span><input id="annual-0" inputmode="decimal"></label><label><span id="annual-label-1"></span><input id="annual-1" inputmode="decimal"></label><label><span id="annual-label-2"></span><input id="annual-2" inputmode="decimal"></label></details><details id="legacy-editor" class="forecast-editor"><summary>舊版估值設定（保留資料，不顯示於清單）</summary><label>估值方式<select id="mode"><option value="autope">個股雙重估值（歷史＋未來）</option><option value="nav">自動試算（支援的 ETF）</option><option value="manual">自訂合理價與便宜價</option><option value="pe">每股盈餘 × 假設本益比</option><option value="yield">年配息 ÷ 目標殖利率</option></select></label>
+<details id="smart-editor" class="forecast-editor"><summary>智慧估值設定／財務風險</summary><label>估值類型<select id="smart-model"><option value="auto">自動判斷</option><option value="growth">成長情境（需公開 EPS）</option><option value="cycle">景氣循環股（3～5 年平均 EPS）</option><option value="stable">一般股（近四季 EPS）</option><option value="financial">金融股（淨值／ROE）</option></select></label><p class="section-note">自動辨識電子通路、營建、航運等循環股及獲利高峰。數據不足時標示待查。威健附有財報日期的預填樣本，不會上傳或覆蓋你自行儲存的設定。</p><label>最近完整年度 EPS（3～5 年，最新到最舊，逗號分隔）<input id="cycle-eps" inputmode="text" placeholder="例如 1.81, 2.50, -0.50"></label>
+<label>最新完整年度（西元）<input id="cycle-year" inputmode="numeric" placeholder="例如 2025"></label>
+<div class="cycle-fields">
+<label>個股歷史本益比中位數（倍）<input id="cycle-pe" inputmode="decimal" placeholder="選填"></label>
+<label>同產業參考本益比（倍）<input id="cycle-sector-pe" inputmode="decimal" placeholder="選填"></label>
+<label>負債比率（%）<input id="risk-debt" inputmode="decimal" placeholder="選填"></label>
+<label>營業現金流（億元）<input id="risk-cash" inputmode="text" placeholder="可為負數"></label>
+<label>同期稅後淨利（億元）<input id="risk-profit" inputmode="text" placeholder="可為負數"></label>
+<label>最近完整年度現金股利（元）<input id="risk-dividend" inputmode="decimal" placeholder="與最新年度 EPS 對應"></label>
+</div>
+<label>財務資料日期<input id="risk-date" type="date"></label>
+<label>財報及估值來源（選填）<input id="risk-source" maxlength="150" placeholder="例如：合併財報 2026Q3、歷史本益比資料"></label>
+<p class="section-note">可到 <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站</a> 查詢。現金流與淨利須為同一期間；現金股利以盈餘所屬年度填寫。</p>
+</details><details id="legacy-editor" class="forecast-editor"><summary>舊版估值設定（保留資料，不顯示於清單）</summary><label>估值方式<select id="mode"><option value="autope">個股雙重估值（歷史＋未來）</option><option value="nav">自動試算（支援的 ETF）</option><option value="manual">自訂合理價與便宜價</option><option value="pe">每股盈餘 × 假設本益比</option><option value="yield">年配息 ÷ 目標殖利率</option></select></label>
 <div id="manual"><label>合理價（元）<input id="fair" inputmode="decimal" placeholder="可留白"></label><label>便宜價（元）<input id="cheap" inputmode="decimal" placeholder="可留白"></label></div>
 <div id="formula" hidden><label id="base-wrap"><span id="base-label"></span><input id="base" inputmode="decimal"></label><label id="ratio-wrap"><span id="ratio-label"></span><input id="ratio" inputmode="decimal"></label><label>便宜價折讓（%）<input id="discount" inputmode="decimal" placeholder="自行設定，例如 15"></label><p class="muted" id="explain"></p></div>
 <section id="forecast-editor" class="forecast-editor" hidden>
@@ -196,11 +211,61 @@ function smartAnnual(w){
  const usesManual=years.some(y=>Number.isFinite(manual[y]));
  return {years,values,usesManual,complete:values.every(Number.isFinite),sources:seed?.urls||[],source:usesManual?'含自行輸入的年度 EPS':seed?.source};
 }
+const cycleGroups={3033:'電子通路',2347:'電子通路',3702:'電子通路',5434:'電子通路',2534:'營建',3037:'PCB 載板',8046:'PCB 載板',3189:'PCB 載板',8150:'半導體封測',5007:'扣件',2408:'記憶體',2344:'記憶體',2337:'記憶體',2303:'晶圓代工',2610:'航空',2618:'航空',2603:'航運',2609:'航運',2615:'航運',2002:'鋼鐵',1301:'塑化',1303:'塑化',1326:'塑化'};
+// Dated public snapshot for the user-requested example; never overwrites stored values.
+const cycleSeeds={'3033':{mode:'auto',eps:'1.81, 2.56, 1.85, 4.03, 4.54',year:'2025',debt:'79.7',cash:'-42.63',profit:'26.62',dividend:'1.92',date:'2026-09-30',source:'威健 2021–2025 合併財報、2026Q3 合併財報及 2025 年度現金股利（2026 發放）'}};
+function cycleData(w){
+ const raw=w.cycle&&typeof w.cycle==='object'?w.cycle:{},seed=cycleSeeds[w.code]||{},data={...seed,...raw};
+ // The three-year inputs in the existing GitHub app must remain usable.
+ if(!raw.eps){
+  const latest=annualYears().at(-1),entries={...(annualSeed[w.code]?.eps||{}),...(w.smartAnnual||{})};
+  if(seed.eps){const vals=annualEps(seed.eps)||[];vals.forEach((v,i)=>{const y=Number(seed.year)-i;if(!Number.isFinite(entries[y]))entries[y]=v;});}
+  const list=[];for(let y=latest;y>=latest-4;y--){if(!Number.isFinite(entries[y]))break;list.push(entries[y]);}
+  if(list.length>=3){data.eps=list.join(', ');data.year=String(latest);if(!data.source)data.source=w.smartAnnual&&Object.keys(w.smartAnnual).length?'含自填年度 EPS':annualSeed[w.code]?.source;}
+ }
+ return data;
+}
+function annualEps(value){
+ const s=String(value??'').trim();if(!s)return [];
+ const a=s.split(/[,，、\s]+/).map(v=>numeric(v,-100000,100000));
+ return a.length>=3&&a.length<=5&&a.every(v=>v!==null)?a:null;
+}
+function cycleAssessment(w,est,industry=""){
+ const data=cycleData(w),selected=w.smartModel==='cycle'?'on':(['growth','stable'].includes(w.smartModel)?'off':data.mode||'auto'),years=annualEps(data.eps),list=years||[],year=numeric(data.year,2000,Number(clock().slice(0,4))-1);
+ const historical=list.length>=3&&Number.isInteger(year),avg=historical?list.reduce((a,b)=>a+b,0)/list.length:null;
+ const ttm=Number.isFinite(est?.eps)&&!est?.carried?est.eps:null,peak=avg>0&&ttm!==null&&ttm>=avg*1.5;
+ const financial=w.smartModel==='financial'||selected==='financial'||/金融|保險/.test(industry)||/^(28|58)/.test(w.code||'');
+ const active=!financial&&(selected==='on'||(selected==='auto'&&(!!cycleGroups[w.code]||cycleIndustry.test(industry)||/電子通路/.test(industry)||peak)));
+ const debt=numeric(data.debt,0,1000),cash=numeric(data.cash,-1e9,1e9),profit=numeric(data.profit,-1e9,1e9),dividend=numeric(data.dividend,0,100000);
+ const notes=[],missing=[];let risk=0;
+ const flag=(s,n=1)=>{notes.push(s);risk+=n};
+ if(!financial){
+  if(debt===null)missing.push('負債比率');else if(debt>=70)flag('負債比率偏高：'+debt+'%',debt>=85?2:1);
+  if(cash===null)missing.push('營業現金流');else if(cash<0)flag('營業現金流為負：'+cash+' 億元',2);
+  if(profit===null)missing.push('同期稅後淨利');else if(profit>0&&cash!==null&&cash>=0&&cash/profit<.5)flag('營業現金流低於同期淨利的 50%');
+  if(profit!==null&&profit<=0)flag('同期稅後淨利非正數',2);
+ }
+ if(!historical)missing.push('3～5 年完整年度 EPS');else if(list.some(x=>x<0))flag('歷年曾虧損');
+ if(dividend===null)missing.push('最近年度現金股利');else if(historical&&dividend>0&&(list[0]<=0||dividend>list[0]))flag('現金股利 '+dividend+' 元超過該年度 EPS '+list[0]+' 元，須確認配息來源');
+ if(peak)flag('近四季 EPS 達歷年平均 1.5 倍以上，可能處於獲利高峰',2);
+ if(ttm!==null&&ttm<=0)flag('近期 EPS 非正數',2);
+ if(!validDate(data.date))missing.push('財報日期');else if(dayAge(data.date)>180)missing.push('財報資料已超過 180 天');
+ if(historical&&Number(clock().slice(0,4))-year>2)missing.push('年度 EPS 需更新');
+ const historicalPE=numeric(data.pe,.1,200),sectorPE=numeric(data.sectorPe,.1,200);
+ const ratio=active?Math.min(price(w.ratio)??15,historicalPE??Infinity,sectorPE??Infinity,historicalPE===null&&sectorPE===null?(cycleGroups[w.code]==='電子通路'||/電子通路/.test(industry)?10:12):Infinity):null;
+ const discount=active?Math.min(99,Math.max(price(w.discount)??15,20)+(risk>=3?10:risk>0?5:0)):null;
+ const normalized=avg>0&&ttm>0?Math.min(avg,avg*.8+ttm*.2):avg;
+ const [fair,cheap]=active&&normalized>0?stockTargets(normalized,{ratio,discount}):[null,null];
+ const full=missing.length===0&&ttm!==null&&!est?.carried&&ttm>0&&profit>0&&cash>=0;
+ return {active,financial,selected,group:cycleGroups[w.code]||'',avg,ttm,peak,risk,notes,missing,year,annualCount:list.length,normalized,ratio,discount,fair,cheap,full,peAssumed:historicalPE===null&&sectorPE===null,date:data.date,source:data.source};
+}
+
 function smartValuation(w,p,eps,stat,r,usableRev,base){
  const published=publicForecast(w.code),pub=published&&dayAge(published.date)<=90;
  const future=pub?published.eps:null,industry=r?.industry||'',items=[],links=[];
  const manualModel=['cycle','growth','stable'].includes(w.smartModel)?w.smartModel:null;
- let model=/金融|保險/.test(industry)||/^28\d\d$/.test(w.code)?'finance':manualModel||((w.code==='8150'||cycleIndustry.test(industry))?'cycle':(usableRev&&growthIndustry.test(industry)&&r.month>=10&&r.ytd>=15&&pub&&future>eps*1.1)?'growth':'stable');
+ const cyc=cycleAssessment(w,{eps,carried:false},industry);
+ let model=cyc.financial?'finance':cyc.active?'cycle':manualModel||((usableRev&&growthIndustry.test(industry)&&r.month>=10&&r.ytd>=15&&pub&&future>eps*1.1)?'growth':'stable');
  const round=x=>Math.round(x*100)/100;
  const result=(name,low,high,discount,note,extra={})=>{
   if(!Number.isFinite(low)||!Number.isFinite(high)||low<=0||high<low||high>1e7)return {model,name,items,links,why:'沒有足夠的正值估算基礎。'};
@@ -217,14 +282,15 @@ function smartValuation(w,p,eps,stat,r,usableRev,base){
   return result('金融股｜淨值與獲利能力',bv*(roe-g)/(.12-g),bv*(roe-g)/(.10-g),.2,'淨值 × 假設合理 P/B；20% 安全折讓。',{limited:true});
  }
  if(model==='cycle'){
-  const a=smartAnnual(w);
-  if(!a.complete)return {model,name:'循環股｜多年平均盈餘',items,links,why:'缺 '+a.years.filter((_,i)=>!Number.isFinite(a.values[i])).join('、')+' 年完整 EPS；可在設定價位補填年度 EPS，不用單一年高峰獲利替代。'};
-  const avg=a.values.reduce((s,n)=>s+n,0)/a.values.length;
-  items.push(a.years.map((y,i)=>y+'：'+fmt.format(a.values[i])).join('、')+' 元；三年平均 EPS '+fmt.format(avg)+' 元（'+a.source+'）。');
-  a.sources.forEach((url,i)=>links.push({text:'年度財報來源 '+(i+1),url}));
-  if(avg<=0)return {model,name:'循環股｜多年平均盈餘',items,links,why:'三年平均獲利不為正，暫不給價。',loss:true};
-  items.push('含虧損年度，不只取獲利高峰；假設 10～14 倍，25% 安全折讓。三年未必涵蓋完整景氣循環。');
-  return result('循環股｜三年平均 EPS',avg*10,avg*14,.25,'三年平均 EPS × 10～14 倍；25% 安全折讓。',{limited:true});
+  const c=cyc;
+  if(c.avg===null)return {model,name:'景氣循環股｜多年平均 EPS',items,links,why:'缺少 3～5 年完整 EPS；在設定價位補填，不用高峰 EPS 直接給價。'};
+  if(!(c.normalized>0))return {model,name:'景氣循環股｜多年平均 EPS',items,links,why:'多年平均獲利不為正，暫不給價。',loss:true};
+  items.push(c.year+' 年至 '+(c.year-c.annualCount+1)+' 年平均 EPS '+fmt.format(c.avg)+' 元；常態 EPS '+fmt.format(c.normalized)+' 元。');
+  items.push('常態 EPS 取多年平均與 80% 多年平均＋20% 近期 EPS 較低者；包含虧損年度。');
+  items.push(c.peAssumed?'未取得歷史或同業本益比，使用 '+c.ratio+' 倍保守上限（模型假設）。':'採歷史／同業及自訂倍數之較低者 '+c.ratio+' 倍。');
+  if(annualSeed[w.code]?.urls)annualSeed[w.code].urls.forEach((url,i)=>links.push({text:'年度財報來源 '+(i+1),url}));
+  if(!Number.isFinite(c.fair)||!Number.isFinite(c.cheap)||c.fair<=0)return {model,name:'景氣循環股｜多年平均 EPS',items,links,why:'試算條件無效。'};
+  return {model,name:'景氣循環股｜常態 EPS',items,links,valuation:{kind:'stock',name:'景氣循環股｜常態 EPS',fair:c.fair,cheap:c.cheap,close:p.p,note:'常態 EPS × '+c.ratio+' 倍；'+c.discount+'% 動態安全折讓。',limited:!c.full||c.peAssumed,hideGap:!c.full||c.risk>=3||c.peAssumed}};
  }
  if(model==='growth'){
   if(!pub||!(future>0))return {model,name:'成長股｜未來盈餘',items,links,why:'缺少近期公開正預估 EPS，暫不使用未來估值。'};
@@ -246,23 +312,35 @@ function assessStock(w,p,stale,est,base){
  const rev=revenueFeeds[p.market],r=rev?.rows?.[w.code];
  const usableRev=Boolean(r&&validDate(rev.date)&&dayAge(rev.date)<=75&&Number.isFinite(r.month)&&Number.isFinite(r.ytd)&&validDate(r.date));
  const eps=est?.eps>0&&!est.carried&&est.date===p.date?est.eps:null;
- if(!eps)return {tone:'unknown',label:'暫不判斷',why:est?.reason||'尚無同日可用的正 EPS；不能僅因價格低就視為便宜。',items};
- const s=smartValuation(w,p,eps,stat,r,usableRev,base),v=s.valuation;
- items.push('估值類型：'+s.name+(r?.industry?'（'+r.industry+'）':''));items.push(...s.items);items.push('區間與折讓均為情境假設，並非經個股歷史本益比校準的內在價值。');
+ if(!eps&&!cycleAssessment(w,null,r?.industry||'').active)return {tone:'unknown',label:'暫不判斷',why:est?.reason||'尚無同日可用的正 EPS；不能僅因價格低就視為便宜。',items};
+ if(!eps)items.push('近期同日正 EPS 不可用，僅列歷年常態盈餘試算，暫不比較便宜價。');
+ const s=smartValuation(w,p,eps,stat,r,usableRev,base),v=s.valuation,financial=cycleAssessment(w,{eps,carried:false},r?.industry||'');
+ items.push('估值類型：'+s.name+(r?.industry?'（'+r.industry+'）':''));items.push(...s.items);items.push('估值與折讓屬情境試算，非經驗證的內在價值；即使有歷史倍數資料亦不代表未來股價。');
  if(usableRev)items.push(rev.date.slice(0,7)+' 月營收年增 '+assessmentPct(r.month)+'；累計年增 '+assessmentPct(r.ytd)+'。');else items.push('缺少新鮮正式月營收。');
  if(Number.isFinite(stat?.yield))items.push('官方歷史股息殖利率 '+gapFormat.format(stat.yield)+'%，不代表未來配息。');else items.push('缺少同日官方殖利率。');
- const answer=(tone,label,why)=>({tone,label,why,items,valuation:v,links:s.links,model:s.name});
+ const links=[...s.links];
+ if(financial.financial){items.push('金融股不套一般企業負債及現金流門檻，須另檢查資本適足率與資產品質。');}
+ else {
+  items.push(...financial.notes.map(n=>'財務警示：'+n));
+  if(financial.missing.length)items.push('財務資料待補：'+financial.missing.join('、')+'。');
+  else if(!financial.notes.length)items.push('已填財報未觸發本模型警示（不等於沒有風險）。');
+  if(financial.date||financial.source)items.push('財報日期：'+(financial.date||'未填')+' · '+(financial.source||'未填來源'));
+  if(w.code==='3033'&&(!w.cycle?.source||w.cycle.source===cycleSeeds['3033'].source)){links.push({text:'威健 2026Q3 法說會',url:'https://www.weikeng.com.tw/files/EC/2026_q3.pdf'},{text:'2026Q3 合併現金流量表',url:'https://cdn.financialreports.eu/financialreports/media/filings/52266/2026/RNS/52266_rns_2026-11-12_3fb369c5-4788-4496-bb8d-72c51411cf59.html'},{text:'2021–2022 年 EPS',url:'https://www.weikeng.com.tw/files/CFS/2022Q4_merger.pdf'},{text:'2023–2024 年 EPS',url:'https://www.weikeng.com.tw/files/CFS/2024Q4_merger.pdf'},{text:'2025 年 EPS',url:'https://www.weikeng.com.tw/content.php?no=69'},{text:'2025 年度股利公告',url:'https://goodinfo.tw/tw/StockAnnounceDetail.asp?CLAIM_TIME=2026%2F07%2F22+16%3A38%3A43&STOCK_ID=3033&SUBJECT=%E5%85%AC%E5%91%8A%E5%A8%81%E5%81%A5%E8%AA%BF%E6%95%B4%E7%8F%BE%E9%87%91%E8%82%A1%E5%88%A9%E9%85%8D%E6%81%AF%E7%8E%87'});}
+ }
+ const answer=(tone,label,why)=>({tone,label,why,items,valuation:v,links,model:s.name});
  if(s.loss)return answer('high','獲利風險，暫緩',s.why);
+ if(!financial.financial&&financial.risk>=3){if(v)v.hideGap=true;return answer('high','財務風險偏高，暫緩','多項財務或獲利高峰警示；試算價格僅供參考，暫不判定是否便宜。');}
  if(!v)return answer('unknown','估值資料不足',s.why||'需要更多財報資料。');
  const pub=publicForecast(w.code),fresh=pub&&dayAge(pub.date)<=90;
- if(fresh&&pub.eps<eps*.8)return answer('high','獲利轉弱，暫緩','公開未來 EPS 明顯低於近四季 EPS，請先查原因。');
+ if(eps>0&&fresh&&pub.eps<eps*.8)return answer('high','獲利轉弱，暫緩','公開未來 EPS 明顯低於近四季 EPS，請先查原因。');
  if(s.model==='finance')return answer(p.p>v.high?'high':'watch',p.p>v.high?'金融股價格偏高':'金融股另行評估','淨值估值只是參考，需查正式 ROE、呆帳與資本適足率。');
  if(usableRev&&(r.ytd<=-10||(r.month<=-10&&r.ytd<0)))return answer('high','營收轉弱，暫緩','累計營收或近期營收明顯下降；即使價格便宜也需查財報。');
+ if(s.model==='cycle'){if(!financial.full||financial.peAssumed)return answer('watch','景氣循環估值，待查財報','以常態盈餘及動態折讓試算；資料待補，暫不判定是否便宜。');if(p.p>v.fair)return answer('high','高於常態合理價','超過常態盈餘估值，先查獲利是否支持。');}
  if(p.p>v.high)return answer('high','高於合理區間','超過估值情境上緣，先查獲利是否支持。');
  if(!usableRev||!Number.isFinite(stat?.yield))return answer('unknown','基本面資料不足','估值僅供比較，仍缺營收或殖利率資訊。');
  if(p.p<=v.cheap)return answer('watch','達便宜價，待查財報','已達安全折讓試算價；仍需核對獲利、現金流、負債與持股比例，不直接視為買進訊號。');
- if(p.p<v.low)return answer('watch','低於合理區間','尚未達設定的安全折讓，繼續觀察。');
- return answer('watch','位於合理區間','依目前估值假設位於合理區間；未達便宜價，先觀察。');
+ if(p.p<(v.low??v.fair))return answer('watch','低於合理參考','尚未達設定的安全折讓，繼續觀察。');
+ return answer('watch',s.model==='cycle'?'接近常態合理價':'位於合理區間','依目前估值假設；未達便宜價，先觀察。');
 }
 function assessETF(w,p,stale,n){
  const items=[];
@@ -285,9 +363,9 @@ function assessmentPanel(a){
   for(const [label,amount] of [[v.kind==='etf'?'淨值參考':'我的合理價',v.fair],[v.kind==='etf'?'5% 折價參考':'我的便宜價',v.cheap]]){
    const cell=elt('div','assessment-price');cell.append(elt('small','',label),elt('b','',money(amount)));prices.append(cell);
   }
-  card.append(prices);if(v.name)card.append(elt('p','assessment-reason',v.name+' · 合理區間 '+money(v.low)+'～'+money(v.high)));card.append(elt('p','assessment-price-note',v.note));
+  card.append(prices);if(v.name)card.append(elt('p','assessment-reason',v.name+(Number.isFinite(v.low)&&Number.isFinite(v.high)?' · 合理區間 '+money(v.low)+'～'+money(v.high):'')));card.append(elt('p','assessment-price-note',v.note));
   const g=targetGap(v.close,v.cheap,false);
-  if(g&&v.kind==='stock')card.append(elt('p','assessment-reason',g));
+  if(g&&v.kind==='stock'&&!v.hideGap)card.append(elt('p','assessment-reason',g));
  }
  if(a.items.length){const d=elt('details','assessment-details'),sum=elt('summary','','查看評估依據');d.append(sum);const ul=elt('ul','');a.items.forEach(x=>ul.append(elt('li','',x)));d.append(ul);for(const l of a.links||[]){const line=elt('p','detail');line.append(sourceLink(l.text,l.url));d.append(line)}card.append(d)}
  return card;
@@ -364,12 +442,13 @@ function previewEstimate(){
 }
 $('forward-mode').onchange=forecastMode;
 for(const id of ['ratio','discount','forward-eps','forward-year','forward-date','forward-source','forward-growth','forward-range'])$(id).addEventListener('input',previewEstimate);
+const riskFieldMap={eps:'cycle-eps',year:'cycle-year',pe:'cycle-pe',sectorPe:'cycle-sector-pe',debt:'risk-debt',cash:'risk-cash',profit:'risk-profit',dividend:'risk-dividend',date:'risk-date',source:'risk-source'};
 function openEdit(w){
  methodTouched=false;editing=w?.code??null;$('edit-title').textContent=w?'設定價位':'加入觀察';$('symbol').value=w?.name??'';$('symbol').readOnly=!!w;
  $('mode').value=w&&auto(w)?'nav':w&&autoStock(w)?'autope':(w?.mode??'manual');for(const id of ['fair','cheap','base','ratio','discount'])$(id).value=w?.[id]??(id==='discount'&&$('mode').value==='nav'?5:$('mode').value==='autope'&&(id==='ratio'||id==='discount')?15:'');
  $('forward-mode').value=w?.forwardMode||'auto';$('forward-year').value=w?.forwardYear??forecastYear();$('forward-eps').value=w?.forwardEps??'';$('forward-source').value=w?.forwardSource??'';$('forward-date').value=w?.forwardDate??clock();$('forward-growth').value=w?.forwardGrowth??0;$('forward-range').value=w?.forwardRange??20;
  $('symbols').replaceChildren(...Array.from(known(),([code,name])=>{const o=elt('option');o.value=code+' '+name;return o}));
- $('smart-model').value=w?.smartModel||'auto';$('smart-editor').open=stockCode(w?.code)||!w;$('legacy-editor').open=false;annualYears().forEach((y,i)=>{$('annual-label-'+i).textContent=y+' 年基本 EPS（元）';$('annual-'+i).value=w?.smartAnnual?.[y]??'';$('annual-'+i).placeholder=String(annualSeed[w?.code]?.eps?.[y]??'選填')});$('remove').hidden=!w;$('error').textContent='';mode();$('editor').showModal();
+ $('smart-model').value=w?.smartModel||({on:'cycle',off:'stable',financial:'financial'}[w?.cycle?.mode])||'auto';$('smart-editor').open=stockCode(w?.code)||!w;$('legacy-editor').open=false;const cd=w?cycleData(w):{};for(const [k,id] of Object.entries(riskFieldMap))$(id).value=cd[k]??'';$('remove').hidden=!w;$('error').textContent='';mode();$('editor').showModal();
 }
 $('mode').onchange=()=>{methodTouched=true;mode()};
 $('symbol').oninput=()=>{if(editing||methodTouched)return;const q=$('symbol').value.trim();const hit=[...known()].find(([code,name])=>q.toUpperCase()===code||q===name||q===code+' '+name);$('mode').value=hit&&Object.hasOwn(navSeed,hit[0])?'nav':hit&&stockCode(hit[0])?'autope':'manual';mode()};$('close').onclick=()=>$('editor').close();$('add').onclick=()=>openEdit();$('refresh').onclick=sync;
@@ -405,7 +484,15 @@ $('form').onsubmit=e=>{
   }
  }
  if(w.mode!=='manual'&&w.mode!=='nav'&&w.mode!=='autope'&&(w.discount>=100||w.ratio>1000||(w.mode==='yield'&&w.ratio>100)||targets(w)[0]>1e7))return err('請檢查倍數、殖利率或折讓的輸入範圍。');
- if(stockCode(id)){w.smartModel=$('smart-model').value;w.smartAnnual={...watch.find(x=>x.code===id)?.smartAnnual};for(const [i,y] of annualYears().entries()){const t=$('annual-'+i).value.trim();if(!t){delete w.smartAnnual[y];continue}const n=numeric(t,-1e5,1e5);if(n==null)return err('年度 EPS 請輸入有效數字，可以是負數或零。');w.smartAnnual[y]=n;}}
+ if(stockCode(id)){
+  w.smartModel=$('smart-model').value;const prior=watch.find(x=>x.code===id);if(prior?.smartAnnual)w.smartAnnual={...prior.smartAnnual};
+  const c={mode:'auto'};for(const [k,field] of Object.entries(riskFieldMap))c[k]=String($(field).value??'').trim();
+  if(c.eps&&(annualEps(c.eps)===null||!Number.isInteger(numeric(c.year,2000,Number(clock().slice(0,4))-1))))return err('輸入 3～5 個年度 EPS（可含負數或零），及最新年度。');
+  for(const [k,min,max] of [['pe',.1,200],['sectorPe',.1,200],['debt',0,1000],['cash',-1e9,1e9],['profit',-1e9,1e9],['dividend',0,100000]])if(c[k]&&numeric(c[k],min,max)===null)return err('請檢查財務數字與範圍（可留白）。');
+  if(c.date&&!validDate(c.date))return err('財報日期不可晚於今天。');if(c.source.length>150)return err('財報來源過長。');
+  if(Object.entries(c).some(([k,v])=>k!=='mode'&&v))w.cycle=c;
+ }
+
  if(editing)watch=watch.map(x=>x.code===editing?w:x);else watch=[...watch,w];
  const saved=put(key,watch);$('editor').close();render();if(!saved)$('status').textContent='這次設定未能儲存，重新開啟後可能不會保留。';
 };
@@ -451,8 +538,9 @@ function validateBackup(data){
    if(w.forwardSource!=null){if(typeof w.forwardSource!=='string'||w.forwardSource.length>100)throw Error('預估來源不正確');out.forwardSource=w.forwardSource}
    if(out.forwardMode==='manual'&&(out.forwardEps==null||!Number.isInteger(out.forwardYear)||!out.forwardDate))throw Error('手動預估 EPS 不正確');
   }
-  if(w.smartModel!=null){if(!['auto','growth','cycle','stable'].includes(w.smartModel))throw Error('智慧估值類型不正確');out.smartModel=w.smartModel;}
+  if(w.smartModel!=null){if(!['auto','growth','cycle','stable','financial'].includes(w.smartModel))throw Error('智慧估值類型不正確');out.smartModel=w.smartModel;}
   if(w.smartAnnual!=null){if(typeof w.smartAnnual!=='object'||Array.isArray(w.smartAnnual)||Object.keys(w.smartAnnual).length>100)throw Error('年度 EPS 不正確');out.smartAnnual={};for(const [y,v] of Object.entries(w.smartAnnual)){if(!/^20\d{2}$/.test(y)||Number(y)>=Number(clock().slice(0,4))||typeof v!=='number'||!Number.isFinite(v)||Math.abs(v)>1e5)throw Error('年度 EPS 不正確');out.smartAnnual[y]=v;}}
+  if(w.cycle!=null){if(typeof w.cycle!=='object'||Array.isArray(w.cycle))throw Error('財務資料不正確');const c={};for(const k of ['mode',...Object.keys(riskFieldMap)]){if(w.cycle[k]==null)continue;const v=w.cycle[k];if(typeof v!=='string'||v.length>300)throw Error('財務資料不正確');c[k]=v;}if(c.mode&&!['auto','on','off','financial'].includes(c.mode))throw Error('循環估值模式不正確');if(c.eps&&(annualEps(c.eps)===null||!Number.isInteger(numeric(c.year,2000,Number(clock().slice(0,4))-1))))throw Error('歷年 EPS 不正確');for(const [k,min,max] of [['pe',.1,200],['sectorPe',.1,200],['debt',0,1000],['cash',-1e9,1e9],['profit',-1e9,1e9],['dividend',0,100000]])if(c[k]&&numeric(c[k],min,max)===null)throw Error('財務數字不正確');if(c.date&&!validDate(c.date))throw Error('財報日期不正確');out.cycle=c;}
   return out;
  });
 }
@@ -512,11 +600,11 @@ function initVersionUpdates(){
    const next=new DOMParser().parseFromString(html,'text/html');
    if(next.title!=='台股價位觀察'||!next.querySelector('meta[name="app-auto-version"]')||!next.getElementById('cards')||!next.getElementById('editor'))throw Error('unexpected page');
    const remote=releaseSignature(next);
-   if(remote===initial){pendingHash=null;show('程式版本 '+currentHash.slice(0,6)+' · 已是最新版');return;}
+   if(remote===initial){pendingHash=null;show('第 11 版 · '+currentHash.slice(0,6)+' · 已是最新版');return;}
    pendingHash=releaseHash(remote);
    if(force){const url=new URL(location.href);if(url.searchParams.get('appv')===pendingHash){url.searchParams.delete('appv');url.searchParams.delete('_reload');try{history.replaceState(null,'',url.href)}catch{}}try{localStorage.removeItem(guardKey)}catch{}}
    show('偵測到新版，編輯完成後自動載入');navigate();
-  }catch{if(!pendingHash)show('程式版本 '+currentHash.slice(0,6)+' · 暫無法檢查新版');}
+  }catch{if(!pendingHash)show('第 11 版 · '+currentHash.slice(0,6)+' · 暫無法檢查新版');}
   finally{clearTimeout(timeout);checking=false;}
  }
  button.onclick=()=>void checkVersion(true);
@@ -533,7 +621,7 @@ function initVersionUpdates(){
  window.addEventListener('focus',onResume);
  $('editor').addEventListener('close',()=>{lastAction=Date.now();if(pendingHash)show('新版就緒，稍候自動載入')});
  setInterval(()=>{if(!document.hidden){if(pendingHash)navigate();else if(Date.now()-lastCheck>60000)void checkVersion()}},2500);
- show('程式版本 '+currentHash.slice(0,6)+' · 自動檢查新版');void checkVersion();
+ show('第 11 版 · '+currentHash.slice(0,6)+' · 自動檢查新版');void checkVersion();
 }
 
 initVersionUpdates();mergeNav(read(nkey));render();sync();
