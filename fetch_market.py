@@ -1,5 +1,5 @@
 """Fetch public TWSE/TPEx/SITCA bulk daily data only. No user or watchlist data."""
-import csv, datetime as dt, io, json, math, pathlib, re, sys, urllib.request
+import csv, datetime as dt, io, json, math, pathlib, re, sys, urllib.request, subprocess
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 from zoneinfo import ZoneInfo
@@ -104,11 +104,11 @@ def parse_nav(text):
  out={}
  for r in csv_rows(text):
   c=str(r.get('受益憑證代號','')).strip()
-  if c not in NAV_CODES or r.get('幣別')!='TWD':continue
+  if not re.fullmatch(r'0\d{3,5}[A-Z]?',c) or r.get('幣別')!='TWD':continue
   try:d=iso(r['日期'])
   except (KeyError,ValueError):continue
   v=num(r.get('基金淨值'))
-  if v and (c not in out or d>out[c]['date']):out[c]={'date':d,'value':v}
+  if v and (c not in out or d>out[c]['date']):out[c]={'date':d,'value':v,'source':'投信投顧公會'}
  if not out:raise ValueError('No requested ETF NAV')
  return out
 def issuer_nav(code,text):
@@ -162,5 +162,9 @@ def main():
  if not all(m in data['markets'] and m in data['pe'] for m in MARKET_URLS):
   raise SystemExit('No usable initial market/PE snapshots')
  FILE.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'),sort_keys=True)+'\n')
+ # Refresh independently dated official bulk financials, fixed public examples and overseas directory.
+ try:
+  subprocess.run(['node',str(ROOT/'refresh_extras.mjs')],cwd=ROOT,timeout=420,check=True)
+ except Exception as e:print('Additional public data retained:',e,file=sys.stderr)
  if not successes:raise SystemExit('No market or PE source refreshed; preserved existing file')
 if __name__=='__main__':main()
