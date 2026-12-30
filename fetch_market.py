@@ -135,10 +135,55 @@ def parse_public_forecast(code,html):
   eps=float(v)
   if math.isfinite(eps) and abs(eps)<=1e5:return {'year':FORECAST_YEAR,'date':date,'eps':eps,'source':'鉅亨網／FactSet（預估中位數）','url':'https://www.cnyes.com/twstock/'+code}
  raise ValueError('No usable forecast for this year')
+# Public issuer pages. Only visible, positively weighted stock rows are retained.
+ETF_HOLDING_URLS={
+ '0050':'https://www.yuantaetfs.com/product/detail/0050/ratio',
+ '0056':'https://www.yuantaetfs.com/product/detail/0056/ratio',
+ '00646':'https://www.yuantaetfs.com/product/detail/00646/ratio',
+ '00919':'https://www.capitalfund.com.tw/etf/product/detail/195/buyback',
+}
+def parse_etf_holdings(code,html):
+ if code not in ETF_HOLDING_URLS or len(html)>10_000_000:raise ValueError('Unsupported or oversized ETF holdings')
+ def flat(s):
+  return re.sub(r'\s+',' ',unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+ if code=='00919':
+  d=re.search(r'id="condition-date"[^>]*\bvalue="(\d{4}/\d{2}/\d{2})"',html)
+  if not d:raise ValueError('No PCF date')
+  effective=dt.date.fromisoformat(d.group(1).replace('/','-'))
+  if effective>dt.date.fromisoformat(TODAY)+dt.timedelta(days=7):raise ValueError('Invalid PCF date')
+  date=min(TODAY,effective.isoformat())
+  section=html.split('class="pct-stock-table-tbody tbody"',1)[-1].split('class="tr-mobile hide-for-medium"',1)[0]
+  rows=re.findall(r'<div[^>]*class="tr show-for-medium"[^>]*>\s*<div[^>]*class="th"[^>]*>\s*(\d{4})\s*</div>\s*<div[^>]*class="th"[^>]*>\s*([^<]+?)\s*</div>\s*<div[^>]*class="td"[^>]*>\s*(\d+(?:\.\d+)?)%\s*</div>',section)
+  label='申購清單（部分股票）'
+ else:
+  section=re.search(r'基金權重-股票</h3>([\s\S]*?)(?:基金權重-期貨</h3>|基金權重-ETF</h3>|投資區域</h3>|集團成員)',html)
+  if not section:raise ValueError('No stock weight section')
+  txt=flat(section.group(1))
+  d=re.search(r'(20\d{2}/\d{2}/\d{2})',txt)
+  if not d:raise ValueError('No issuer date')
+  date=iso(d.group(1));effective=None
+  rows=re.findall(r'商品代碼\s+([A-Z0-9.]+(?:\s+[A-Z]{2})?)\s+商品名稱\s+(.+?)\s+商品數量\s+[\d,.]+\s+商品權重\s+(\d+(?:\.\d+)?)',txt)
+  label='投信公布主要股票'
+ out=[];seen=set()
+ for ticker,name,pct in rows:
+  ticker=ticker.strip();name=name.strip();pct=float(pct)
+  if code=='00646':
+   if not re.fullmatch(r'[A-Z0-9.]+ [A-Z]{2}',ticker):continue
+   ticker='US:'+ticker.split()[0]
+  elif not re.fullmatch(r'[1-9]\d{3}',ticker):continue
+  if ticker in seen or not name or len(name)>80 or not 0<pct<=100:continue
+  seen.add(ticker);out.append([ticker,name,round(pct,4)])
+ if len(out)<3 or sum(x[2] for x in out)>100.5:raise ValueError('Incomplete or invalid public stock weights')
+ result={'date':date,'rows':out,'label':label}
+ if effective:result['effectiveDate']=effective.isoformat()
+ return result
+
+
 def main():
  data=json.loads(FILE.read_text()) if FILE.exists() else {'markets':{},'pe':{},'nav':{}}
- data.setdefault('forecast',{});data.setdefault('revenue',{})
+ data.setdefault('forecast',{});data.setdefault('revenue',{});data.setdefault('etfHoldings',{})
  jobs=[('revenue',m,lambda m=m:parse_revenue(download(REVENUE_URLS[m]))) for m in REVENUE_URLS]+[('forecast',c,lambda c=c:parse_public_forecast(c,download('https://www.cnyes.com/twstock/'+c+'/summary/overview'))) for c in FORECAST_SAMPLE_CODES]+[('markets',m,lambda m=m:parse_market(m,download(MARKET_URLS[m]))) for m in MARKET_URLS]+[('pe',m,lambda m=m:parse_pe(m,download(PE_URLS[m]))) for m in PE_URLS]+[('nav','all',lambda:parse_nav(download(NAV_URL)))]+[('nav',c,lambda c=c:issuer_nav(c,download(NAV_ISSUERS[c][1]))) for c in NAV_ISSUERS]
+ jobs += [('etfHoldings',c,lambda c=c:parse_etf_holdings(c,download(ETF_HOLDING_URLS[c]))) for c in ETF_HOLDING_URLS]
  successes=0
  with ThreadPoolExecutor(max_workers=7) as pool:
   futures=[(k,m,pool.submit(f)) for k,m,f in jobs]

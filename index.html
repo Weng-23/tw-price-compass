@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="app-auto-version" content="30"><meta name="theme-color" content="#101b25"><title>台股價位觀察</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="app-auto-version" content="31"><meta name="theme-color" content="#101b25"><title>台股價位觀察</title>
 <style>
 :root{color-scheme:dark;--bg:#101b25;--card:#182a38;--ink:#f3f6f8;--soft:#b3c5d2;--teal:#8ae6cc;--line:#395163}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{width:min(100% - 30px,880px);margin:28px auto 76px}h1{font-size:clamp(30px,6vw,48px);margin:0;letter-spacing:.025em}h2{font-size:19px;margin:0}p{margin:.45rem 0}small,summary,.muted{color:var(--soft);font-size:14px}a{color:var(--teal)}.stamp{color:var(--teal);font-size:14px;font-weight:800}.hero{padding:10px 0 21px}.bar,.top,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.bar{padding:14px 0;border-top:1px solid var(--line)}button,input,select{font:inherit;border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 12px}button{background:#234254;color:var(--ink);font-weight:700;cursor:pointer}button.primary{background:var(--teal);color:#112b2d;border-color:transparent}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}.cards{display:grid;gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.metric{min-width:0;border-top:1px solid var(--line);padding-top:8px}.metric span{display:block;color:var(--soft);font-size:14px}.metric b{font-size:clamp(16px,4.8vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.badge{background:#314456;color:#f0f4f5;border-radius:999px;padding:4px 9px;font-size:14px}.cheap{background:#174e46;color:#a8f7df}.high{background:#594238;color:#ffdbc2}.stale{color:#ffcf9e}.gap{font-size:14px;font-weight:700;margin:.2rem 0 .75rem;color:var(--ink)}.gap-reached{color:var(--teal)}form label{display:grid;gap:4px;margin:10px 0}input,select{background:var(--bg);color:var(--ink);width:100%}dialog{width:min(100% - 24px,520px);max-height:90dvh;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px}dialog::backdrop{background:#000a}footer{margin:20px 0}.line{margin-top:12px}.danger{color:#ffe1d3}.hidden,[hidden]{display:none!important}@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
 [hidden]{display:none!important}
@@ -81,11 +81,28 @@
 .trim-panel .trim-source{font-size:13px}
 .smart-panel details p{margin:9px 0;font-size:14px;line-height:1.55;}
 @media(max-width:350px){.smart-panel .metrics{grid-template-columns:1fr}.smart-panel .metric b{font-size:22px}}
+
+/* v31 evidence and portfolio health */
+.health-launch{width:100%;margin:4px 0 8px;background:#1b3d40;border-color:#527e74;color:var(--teal);font-weight:800;min-height:44px}
+#healthDialog,#sharesDialog{max-height:88vh;overflow:auto}
+.health-block{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#132733}
+.health-block h3,.confidence-panel h3{margin:0 0 6px;font-size:17px}
+.health-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;overflow-wrap:anywhere;font-size:14px}
+.health-line b{text-align:right;max-width:58%;color:var(--teal)}.health-line b.stale{color:#ffc18b}
+.health-block p{margin:8px 0;overflow-wrap:anywhere;font-size:14px}
+.health-risk-btn{width:100%;text-align:left;margin:5px 0;color:var(--ink)}
+.confidence-panel{background:#142d35;border:1px solid #527e74;border-radius:12px;padding:10px;margin:12px 0}
+.confidence-panel .top strong{color:var(--teal);font-size:15px;text-align:right}.confidence-panel .top strong.stale{color:#ffc18b}
+.confidence-panel p{margin:5px 0;font-size:13px;overflow-wrap:anywhere}
+.confidence-panel summary{font-size:14px;font-weight:750;color:var(--ink);cursor:pointer;padding:5px 0}
+.confidence-row{padding:7px 0;border-top:1px solid #395163;display:grid;gap:3px}
+.confidence-row small{color:var(--soft);overflow-wrap:anywhere}.health-ok{color:var(--teal)}
+#sharesFields label{display:block;margin:8px 0}#sharesFields input{font-size:16px}
 </style>
-<main><section id="homeHeader"><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料 · 第 30 版 · 免費版</div><h1>台股價位觀察</h1><p class="muted">GitHub 免費版 · 盤後自動更新公開行情與智慧估值。</p></header>
+<main><section id="homeHeader"><header class="hero"><div class="stamp">台灣市場 · 盤後收盤資料 · 第 31 版 · 免費版</div><h1>台股價位觀察</h1><p class="muted">GitHub 免費版 · 盤後自動更新公開行情與智慧估值。</p></header>
 <div class="bar"><div><h2>我的股票清單<span id="watchCount" class="home-count"></span></h2><p class="home-intro">持股與觀察股分開顯示，點圖示查看估值。</p><div id="status" role="status" class="muted">正在準備行情…</div></div><div class="actions"><button id="refresh">更新全部</button><button class="primary" id="add">＋ 加入</button></div></div>
-<div class="bar"><small id="version-state" role="status" class="muted">第 30 版 · 免費版 · 自動檢查新版</small><button type="button" id="version-check">檢查新版</button></div>
-<div class="bar"><div><small>清單、分類、價位及備註只儲存在本機。換手機前請匯出，支援舊版及私人版備份。</small></div><div class="actions"><button id="exportWatch" type="button">匯出清單</button><button id="importWatch" type="button">匯入備份</button><button id="exportBeforeImport" type="button" hidden>匯出匯入前備份</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div></div></section><nav id="detailNav" class="stock-detail-nav" aria-label="個股導覽" hidden><button id="backToList" type="button">‹ 返回清單</button><span class="version-label">台股價位觀察 · 第 30 版 · 免費版</span></nav><div id="detailCategory" class="detail-category" hidden><span id="categoryLabel"></span><button id="moveCategory" type="button"></button></div><div id="cards" class="stock-groups"></div>
+<div class="bar"><small id="version-state" role="status" class="muted">第 31 版 · 免費版 · 自動檢查新版</small><button type="button" id="version-check">檢查新版</button></div>
+<div class="bar"><div><small>清單、分類、價位、股數及備註只儲存在本機。換手機前請匯出，支援舊版及私人版備份。</small></div><div class="actions"><button id="exportWatch" type="button">匯出清單</button><button id="importWatch" type="button">匯入備份</button><button id="exportBeforeImport" type="button" hidden>匯出匯入前備份</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div></div></section><nav id="detailNav" class="stock-detail-nav" aria-label="個股導覽" hidden><button id="backToList" type="button">‹ 返回清單</button><span class="version-label">台股價位觀察 · 第 31 版 · 免費版</span></nav><div id="detailCategory" class="detail-category" hidden><span id="categoryLabel"></span><button id="moveCategory" type="button"></button></div><div id="cards" class="stock-groups"></div>
 <details id="appHelp" class="app-help"><summary>資料來源與估值說明</summary><footer class="muted"><p>每個交易日盤後 GitHub Actions 自動刷新公開資料；開啟、返回頁面或每15分鐘檢查靜態快照，不需登入或付費訂閱。非盤中即時報價。休市沿用最後確認交易日。更新全部會等候清單的行情、EPS、財報及預估查詢完成（海外ETF另查證交所普通海外成分ETF名錄、結算淨值與可驗證指數估值）；未取得資料仍標示原因。</p><p>資料來源：<a href="https://data.gov.tw/dataset/11549">臺灣證券交易所</a>、<a href="https://www.tpex.org.tw/openapi/">證券櫃檯買賣中心</a>。公開法人預估僅更新固定公開樣本，其他標的使用可確認資料或自訂假設；無法取得時使用有日期的前次資料或明確標示假設情境。財務資料另由證交所／櫃買官方資產負債表、綜合損益表及月營收備援；現金流、歷年 EPS 和歷史本益比由固定公開樣本及全市場輪替更新；非所有標的都能取得完整資料。沒有資料不強行試算。資料較舊或取不到時會標示；等候同日財務資料時，保留近 7 日內的前次估值並暫停價差判定。</p><p>多模型智慧估值依產業特性選擇方法。上游煉鋼及資產密集型產業交叉衡量每股淨值、歷史與同業股價淨值比、常態獲利及景氣改善證據；下游扣件、電機機械及汽車工業分開估值，以獲利為主，配息及營業現金流通過檢查才納入股息法；電信服務股及符合連續獲利、配息及現金流門檻的穩定民生股，以個股歷史本益比及股息交叉估值；虧損轉機股只顯示資產情境與風險，不判定便宜。其他股票綜合歷年、近四季及有日期的未來 EPS，依成長與財務品質調整權重。淨值不是股價下限，虧損與資產減損風險不能忽略。歷史本益比與同業中位數交叉校準倍數；如資料不足，標示假設。主卡顯示中性合理價，便宜價另扣安全折讓；查看評估依據可看保守、中性、樂觀情境。估值與財務風險分開判斷，不將價格貼近現價作為調整目標。金融股另採淨值與 ROE；ETF 採淨值，非股票本益比。年度 EPS 優先取得官方年度合併財報，拆股需確認相同股數基準；資料待核對時明確標示。預估並非已實現獲利，不保證股價。價位僅供比較，不是買賣訊號；ETF 折價也不代表標的本身低估。持股及觀察股分類與估值存在目前瀏覽器，不寫入三本帳；原有未分類標的一律保留於觀察股，可自行移至持股。</p></footer></details></main>
 <dialog id="importDialog" aria-labelledby="importTitle"><div class="top"><h2 id="importTitle">確認匯入備份</h2><button id="importClose" type="button">取消</button></div><p id="importSummary"></p><p class="muted">合併會保留目前清單中的同代號設定與現有備註；取代會採用備份內容。若備份沒有備註欄位，保留原備註。匯入前會在本機保留一份原始備份。</p><div class="actions"><button id="importMerge" type="button">合併（保留原有）</button><button id="importReplace" class="primary" type="button">取代清單</button></div><p id="importError" class="stale" role="alert"></p></dialog>
 <dialog id="holdingNoteDialog" aria-labelledby="holdingNoteTitle">
@@ -97,6 +114,10 @@
 <p id="holdingNoteError" role="alert" class="stale"></p>
 <div class="actions line"><button id="holdingNoteCancel" type="button">取消</button><button class="primary" type="submit">儲存</button></div>
 </form></dialog>
+
+<dialog id="healthDialog" aria-labelledby="healthTitle"><div class="top"><h2 id="healthTitle">智慧持股健檢</h2><button id="healthClose" type="button">關閉</button></div>
+<div class="actions"><button id="editHoldingShares" class="primary" type="button">設定持有股數</button></div><div id="healthBody"></div></dialog>
+<dialog id="sharesDialog" aria-labelledby="sharesTitle"><div class="top"><h2 id="sharesTitle">設定持有股數</h2><button id="sharesClose" type="button">取消</button></div><form id="sharesForm"><p class="muted">請輸入目前持有股數（1 張為 1,000 股）；不需輸入成本。留白表示未知。股數只存在本機，不連接券商或三本帳；匯出清單一併備份。</p><div id="sharesFields"></div><p id="sharesError" role="alert" class="stale"></p><div class="actions"><button class="primary" type="submit">儲存</button></div></form></dialog>
 <dialog id="editor"><div class="top"><h2 id="edit-title">加入觀察</h2><button id="close" type="button">關閉</button></div>
 <form id="form"><label>股票或 ETF 名稱／代號<input id="symbol" list="symbols" maxlength="45" autocomplete="off" required></label><datalist id="symbols"></datalist>
 <label>股票分類<select id="stock-category"><option value="watch">我的觀察股</option><option value="holding">我的持股</option></select></label>
@@ -335,7 +356,7 @@ function riskStatus(code){
  return lines.join('；')||'資料仍待確認';
 }
 async function syncRisk(force=false,only=null){
- const now=Date.now(),codes=[...new Set(watch.filter(w=>autoStock(w)&&(!only||w.code===only)).map(w=>w.code))].filter(c=>!riskChecking.has(c)&&now-(riskCache[c]?.checkedAt||0)>(riskCache[c]?.complete?86400000:force?60000:5*60000));
+ const now=Date.now(),codes=[...new Set(watch.filter(w=>(autoStock(w)||(stockCode(w.code)&&w.category==='holding'))&&(!only||w.code===only)).map(w=>w.code))].filter(c=>!riskChecking.has(c)&&now-(riskCache[c]?.checkedAt||0)>(riskCache[c]?.complete?86400000:force?60000:5*60000));
  for(let i=0;i<codes.length;i+=2){
   const batch=codes.slice(i,i+2);batch.forEach(c=>riskChecking.add(c));render();
   await Promise.all(batch.map(async code=>{
@@ -396,7 +417,7 @@ function annualStatus(code){
  return annualCache[code]?.reason||'尚未取得足夠歷年 EPS；公開快照會定期更新。';
 }
 async function syncAnnual(force=false,only=null){
- const now=Date.now(),codes=[...new Set(watch.filter(w=>autoStock(w)&&(!only||w.code===only)&&!manualAnnual(w)&&!cycleAssessment(w,null).financial).map(w=>w.code))].filter(c=>!annualChecking.has(c)&&(now-(annualCache[c]?.checkedAt||0)>((annualCache[c]?.result?.verified)?7*86400000:force?60000:5*60000)));
+ const now=Date.now(),codes=[...new Set(watch.filter(w=>(autoStock(w)||(stockCode(w.code)&&w.category==='holding'))&&(!only||w.code===only)&&!manualAnnual(w)&&!cycleAssessment(w,null).financial).map(w=>w.code))].filter(c=>!annualChecking.has(c)&&(now-(annualCache[c]?.checkedAt||0)>((annualCache[c]?.result?.verified)?7*86400000:force?60000:5*60000)));
  for(let i=0;i<codes.length;i+=3){
   const batch=codes.slice(i,i+3);batch.forEach(c=>annualChecking.add(c));render();
   await Promise.all(batch.map(async code=>{
@@ -1291,6 +1312,202 @@ function renderReduction(w,p,stale,r,fair,manual=false){
  return box;
 }
 
+// v31 — coverage, comparison evidence and holdings health are distinct from price targets.
+const healthHistoryKey=key+'-valuation-history-v1',fundHoldingsKey=key+'-etf-component-v1';
+const fundHoldingURLs={'0050':'https://www.yuantaetfs.com/product/detail/0050/ratio','0056':'https://www.yuantaetfs.com/product/detail/0056/ratio','00646':'https://www.yuantaetfs.com/product/detail/00646/ratio','00919':'https://www.capitalfund.com.tw/etf/product/detail/195/buyback'};
+const fundHoldingSeed={"0050":{"date":"2026-12-30","rows":[["2330","台積電",60.08],["2454","聯發科",6.2],["2317","鴻海",3.11],["2308","台達電",2.38],["3711","日月光投控",1.93]],"label":"投信公布主要股票"},"0056":{"date":"2026-12-30","rows":[["2382","廣達",5.86],["2408","南亞科",4.59],["1303","南亞",4.42],["6669","緯穎",4.2],["2357","華碩",4.0]],"label":"投信公布主要股票"},"00646":{"date":"2026-12-29","rows":[["US:AAPL","APPLE INC",7.69],["US:MSFT","MICROSOFT CORP",5.29],["US:NVDA","NVIDIA CORP",5.2],["US:AMZN","AMAZON.COM INC",4.16],["US:AVGO","BROADCOM INC",2.93]],"label":"投信公布主要股票"},"00919":{"date":"2026-12-30","rows":[["2882","國泰金",13.42],["2881","富邦金",13.02],["2382","廣達",12.24],["2887","台新新光金",8.5],["2603","長榮",6.39],["2357","華碩",6.29],["2883","凱基金",5.48],["3036","文曄",3.18],["3034","聯詠",2.83],["4938","和碩",2.8]],"label":"申購清單（部分股票）","effectiveDate":"2026-12-31"}};
+const healthNames={...sectorNames,'01':'水泥','02':'食品','03':'塑膠','04':'紡織纖維','05':'電機機械','06':'電器電纜','08':'玻璃陶瓷','09':'造紙','10':'鋼鐵','11':'橡膠','12':'汽車','14':'建材營造','15':'航運','16':'觀光餐旅','18':'貿易百貨','20':'其他','21':'化學','22':'生技醫療','23':'油電燃氣'};
+const healthSector=code=>{const c=sectorCode(code);return c?(healthNames[c]||'產業分類 '+c):'產業待確認'};
+const shareValid=x=>Number.isSafeInteger(x)&&x>0&&x<=100000000;
+const holdingQty=w=>shareValid(w?.holdingShares)?w.holdingShares:null;
+const ratioText=x=>Number.isFinite(x)?gapFormat.format(x)+'%':'—';
+const sumRows=rows=>rows.reduce((a,x)=>a+x[2],0);
+function cleanFundHolding(code,d){
+ if(!Object.hasOwn(fundHoldingURLs,code)||!d||!validDate(d.date)||!Array.isArray(d.rows)||d.rows.length<3||d.rows.length>600)return null;
+ const seen=new Set(),rows=[];
+ for(const r of d.rows){
+  if(!Array.isArray(r)||!(/^[1-9]\d{3}$/.test(r[0])||/^US:[A-Z0-9.]{1,12}$/.test(r[0]))||seen.has(r[0])||typeof r[1]!=='string'||!r[1]||r[1].length>80||!Number.isFinite(r[2])||r[2]<=0||r[2]>100)return null;
+  seen.add(r[0]);rows.push([r[0],r[1],r[2]]);
+ }
+ if(sumRows(rows)>100.5)return null;
+ let effectiveDate=null;
+ if(code==='00919'&&typeof d.effectiveDate==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.effectiveDate)&&Number.isFinite(Date.parse(d.effectiveDate))&&dayAge(d.effectiveDate)>=-7)effectiveDate=d.effectiveDate;
+ return {date:d.date,rows,label:code==='00919'?'申購買回清單（部分股票）':'投信公開主要股票',effectiveDate};
+}
+let fundHoldings={};
+function mergeFundHoldings(d){
+ for(const code of Object.keys(fundHoldingURLs)){
+  const x=cleanFundHolding(code,d?.[code]);
+  if(x&&(!fundHoldings[code]||x.date>fundHoldings[code].date||(x.date===fundHoldings[code].date&&(!x.effectiveDate||!fundHoldings[code].effectiveDate||x.effectiveDate>=fundHoldings[code].effectiveDate))))fundHoldings[code]=x;
+ }
+}
+function validFundHolding(code){
+ const d=fundHoldings[code];return d&&dayAge(d.date)<=14?d:null;
+}
+function initHealthData(){mergeFundHoldings(fundHoldingSeed);mergeFundHoldings(read(fundHoldingsKey));}
+async function syncFundHoldings(){try{const d=await fetchStaticSnapshot();mergeFundHoldings(d.etfHoldings);put(fundHoldingsKey,fundHoldings);}catch{}}
+function confidenceEvidence(w,p,stale,r,est){
+ const checks=[],add=(title,state,detail)=>checks.push({title,state,detail});
+ add('收盤資料',p&&!stale?'ok':p?'warn':'missing',p?(p.date+(stale?' · 非最新確認':' · 已對齊最新收盤日')):'尚未取得');
+ if(stockCode(w.code)&&r){
+  const c=r.cycle||{},f=riskFor(w.code),reported=f?.officialQuarter||f?.ttm,manual=['debt','cash','profit','date'].some(k=>hasValue(w.cycle?.[k]));
+  const financial=c.financial===true,financialDate=validDate(c.date)&&dayAge(c.date)<=180;
+  const financialOK=financialDate&&[c.debt,c.cash,c.profit].every(Number.isFinite);
+  add('財報期間',financial?(financialDate?'warn':'missing'):financialOK&&!manual?'ok':financialDate?'warn':'missing',c.date?(c.date+' · '+(manual?'含自行填寫資料':financial?'金融股需另查資本適足率及逾放':financialOK?'同期間財務欄位可用':'部分同期欄位缺少')+(financialDate?'':' · 超過180天')):'財報日期待確認');
+  const a=annualFor(w.code),annualOK=a?.verified&&a.year>=Number(clock().slice(0,4))-2&&!manualAnnual(w);
+  const epsOK=est?.eps>0&&!est.carried&&!r.hideGap;
+  if(financial||r.asset||r.turnaround){
+   const book=r.asset?.b||r.turnaround?.b;
+   add('估值基礎',book?.confirmed&&!r.hideGap?'ok':r.fair>0?'warn':'missing',book?('每股淨值 '+money(book.value)+' · '+book.date+(book.confirmed?' · 已核對':' · 待核對')):r.fair>0?'採淨值及 ROE 情境，需核對銀行指標':'缺少可用淨值或盈餘基準');
+  }else{
+   add('盈餘依據',epsOK&&annualOK?'ok':est?.eps>0||a?'warn':'missing',[est?.eps>0?'近期 EPS '+fmt.format(est.eps)+' · '+est.date+(est.carried?'（沿用）':''):'近期 EPS 待確認',manualAnnual(w)?'年度 EPS 自填':a?(a.year+' 年 '+(a.verified?'已核對':'近似／待核對')):'完整年度 EPS 待補',reported?.date?'官方財報 '+reported.date:''].filter(Boolean).join('；'));
+  }
+  const e=r.adaptive?.e,history=r.asset?.hist||r.manufacturing?.hist||r.telecom?.hist||r.turnaround?.hist||e?.hist,peer=r.asset?.peer||r.manufacturing?.peer||r.telecom?.peer||e?.peers;
+  const strongMultiples=!!history&&!!peer&&!r.cycle?.peAssumed;
+  add('倍數及假設',strongMultiples?'ok':history||peer||r.fair>0?'warn':'missing',(history?'有歷史倍數；':'歷史倍數待補；')+(peer?'有同類比對。':'同類比對待補／模型假設。')+(r.forward?'未來 EPS '+(r.forward.kind==='published'?'公開預估，非實際盈餘':'自訂假設')+'。':''));
+  const unknown=r.risk?.unknown||[];
+  add('財務風險資料',r.risk&&!unknown.length&&r.risk.level!=='待確認'&&!financial?'ok':r.risk?'warn':'missing',unknown.length?'待確認：'+unknown.join('、'):r.risk?.label||'尚未取得完整風險資料');
+  const label=!r.fair||r.turnaround?'不足／僅資產參考':!p||stale||r.hideGap?'待核對':checks.every(x=>x.state==='ok')&&!/待確認|待補|未同步|不足/.test(r.confidence||'')&&!manual&&!manualAnnual(w)&&!['manual','growth'].includes(w.forwardMode)?'較高':checks.filter(x=>x.state==='missing').length>=2?'偏低':'部分可靠';
+  return {label,checks,description:'資料品質及模型可核對程度，不代表股價命中機率。財務風險與估值可信度分開判斷。'};
+ }
+ if(foreignAuto(w)||auto(w)){
+  const foreign=foreignAuto(w),x=foreign?foreignEstimate(w,p,stale):null,n=foreign?x.n:nav[w.code],aligned=!!(n&&p&&!stale&&n.date===p.date&&!old(n.date));
+  add('基金淨值',aligned?'ok':n?'warn':'missing',n?n.date+' · '+money(n.value)+(aligned?' · 同日':' · 與行情不同步'):'等候投信公布淨值');
+  add('估值範圍','warn',foreign?'淨值／固定回檔門檻，不是內在價值；海外指數、匯率、時差仍須確認。':'淨值／折溢價參考，不是內在價值或買賣訊號。');
+  return {label:aligned?'淨值資料已核對':n?'待核對':'資料不足',checks,description:'ETF 不以成分股本益比模型或淨值直接判斷長期便宜程度。'};
+ }
+ add('估值來源','warn','自填或公式假設：由使用者核對估值依據及日期。');
+ return {label:'自訂價位・未驗證',checks,description:'系統不將手動輸入價位標示為高可信度。'};
+}
+function valuationSnapshot(w,p,r){
+ if(!r||r.turnaround||r.hideGap||!r.fair||!r.cheap||!p||old(p.date))return null;
+ const mid=r.scenarios?.[1]||{},drivers={};
+ for(const [k,x] of [['中性EPS',mid.eps],['本益比倍數',mid.multiple],['淨值倍數',mid.pb],['淨值法',mid.bookPrice],['獲利法',mid.earnPrice],['股息法',mid.divPrice],['安全折讓%',r.discount]])if(Number.isFinite(x))drivers[k]=rounded(x);
+ if(r.forward?.eps!=null)drivers['預估EPS']=rounded(r.forward.eps);
+ return {date:p.date,fair:r.fair,cheap:r.cheap,model:r.model||'',period:r.cycle?.date||'',risk:r.risk?.label||'',drivers};
+}
+const historyStored=read(healthHistoryKey);let valuationHistory=historyStored&&typeof historyStored==='object'&&!Array.isArray(historyStored)?historyStored:{};
+function recordValuation(w,p,r){
+ const next=valuationSnapshot(w,p,r);if(!next)return false;
+ const prev=valuationHistory[w.code]?.current;
+ if(prev&&prev.date>next.date)return false;
+ if(!prev){valuationHistory[w.code]={current:next};return true;}
+ if(prev.fair===next.fair&&prev.cheap===next.cheap&&prev.model===next.model&&JSON.stringify(prev.drivers)===JSON.stringify(next.drivers)){
+  if(next.date===prev.date&&next.period===prev.period&&next.risk===prev.risk)return false;
+  valuationHistory[w.code]={...valuationHistory[w.code],current:next};return true;
+ }
+ valuationHistory[w.code]={current:next,previous:prev};return true;
+}
+function valuationChange(w,p,r){
+ const last=valuationHistory[w.code],now=valuationSnapshot(w,p,r);
+ if(!now)return null;
+ if(!last?.current)return {message:'首次有可比估值，完成更新後開始建立變動紀錄。',changes:[]};
+ const prior=now.fair!==last.current.fair||now.cheap!==last.current.cheap||now.model!==last.current.model?last.current:last.previous;
+ if(!prior)return {message:'已建立 '+last.current.date+' 基準；下一次估值變動後顯示差異。',changes:[]};
+ const changes=[];
+ if(prior.model!==now.model)changes.push('估值模型：'+prior.model+' → '+now.model);
+ for(const k of new Set([...Object.keys(prior.drivers||{}),...Object.keys(now.drivers)])){
+  const a=prior.drivers?.[k],b=now.drivers[k];if(a!==b)changes.push(k+'：'+(a==null?'未納入':fmt.format(a))+' → '+(b==null?'未納入':fmt.format(b)));
+ }
+ if(prior.cheap!==now.cheap)changes.push('便宜參考價：'+money(prior.cheap)+' → '+money(now.cheap));
+ if(prior.period!==now.period)changes.push('財報期間：'+(prior.period||'待確認')+' → '+(now.period||'待確認'));
+ if(prior.risk!==now.risk)changes.push('風險標示：'+prior.risk+' → '+now.risk);
+ const pct=(now.fair/prior.fair-1)*100;
+ return {message:'上次 '+prior.date+' '+money(prior.fair)+' → '+now.date+' '+money(now.fair)+'（'+(pct>0?'+':'')+ratioText(pct)+'）',changes:changes.length?changes:['估值輸入或資料來源更新，無法單獨歸因；請檢查模型依據。']};
+}
+function renderConfidence(w,p,stale,r=null,est=null){
+ const x=confidenceEvidence(w,p,stale,r,est),section=elt('section','confidence-panel'),head=elt('div','top');
+ head.append(elt('h3','','估值可信度'),elt('strong',/不足|偏低|待核對|未驗證/.test(x.label)?'stale':'',x.label));section.append(head,elt('p','muted',x.description));
+ const ds=elt('details','');ds.append(elt('summary','','查看資料檢查與日期'));
+ for(const check of x.checks){const row=elt('div','confidence-row');row.append(elt('b',check.state==='ok'?'health-ok':'stale',(check.state==='ok'?'✓ ':check.state==='warn'?'△ ':'— ')+check.title),elt('small','',check.detail));ds.append(row);}
+ section.append(ds);
+ if(r){const v=valuationChange(w,p,r);if(v){const hh=elt('details','');hh.append(elt('summary','','合理價變動紀錄'),elt('p','',v.message));for(const t of v.changes)hh.append(elt('p','detail',t));hh.append(elt('p','muted','自第31版起記錄可比估值；變動是模型輸入差異，不是精準因果預測。'));section.append(hh);}}
+ return section;
+}
+function healthPortfolio(rows,q,latest){
+ const counts={},groups={},exposure=new Map(),sectorAmounts={},issues=[],funds=[],stockNames=known(),positions=[];
+ const tally=(o,k,n)=>{o[k]=(o[k]||0)+n;};
+ let complete=rows.length>0,total=0,qtyCount=0;
+ const stockSources=new Map();
+ const addExposure=(ticker,name,origin,pct,amt,sector)=>{let item=exposure.get(ticker);if(!item){item={ticker,name,sector,origins:[],amount:0};exposure.set(ticker,item)}item.origins.push({origin,pct});if(Number.isFinite(amt))item.amount+=amt;};
+ for(const w of rows){
+  const p=q.get(w.code),qty=holdingQty(w);
+  if(qty)qtyCount++;
+  const value=qty&&p?.p>0&&!quoteStale(p,latest)?qty*p.p:null;
+  if(value==null)complete=false;else total+=value;
+  const group=stockCode(w.code)?'台股個股':Object.hasOwn(foreignFunds,w.code)?'海外股型 ETF':['0050','0056','00919'].includes(w.code)?'台股 ETF':/^0\d{4,5}B$/.test(w.code)?'債券 ETF':'其他標的／類型待確認';
+  tally(counts,group,1);positions.push({w,value,group});
+  if(stockCode(w.code)){
+   const sector=healthSector(w.code);tally(groups,sector,1);
+   const r=singleStock(w,p,quoteStale(p,latest),stockEstimate(w,p));
+   const risk=r?.risk;
+   if(!r||r.hideGap||risk?.level==='高'||risk?.level==='中'||risk?.warning?.length||risk?.unknown?.length)issues.push({name:w.name,code:w.code,level:r?.risk?.level==='高'?'高風險':r?.risk?.level==='中'?'中風險':risk?.warning?.length?'有財務警示':'資料待查',detail:r?.risk?.warning?.slice(0,2).join('；')||r?.risk?.unknown?.slice(0,3).join('、')||'估值或財務待核對'});
+  }
+ }
+ if(!complete||!Number.isFinite(total)||total<=0){complete=false;total=0;}
+ let classified=0;
+ for(const {w,value,group} of positions){
+  if(stockCode(w.code)){
+   const sector=healthSector(w.code);addExposure(w.code,w.name,w.name,100,complete?value:null,sector);
+   if(complete&&sector!=='產業待確認'){tally(sectorAmounts,sector,value);classified+=value;}
+  }else{
+   const raw=fundHoldings[w.code],d=validFundHolding(w.code);
+   funds.push({name:w.name,code:w.code,data:raw||null,fresh:!!d,coverage:d?Math.min(100,sumRows(d.rows)):0});
+   if(d)for(const [ticker,name,pct] of d.rows){
+    const sector=stockCode(ticker)?healthSector(ticker):'海外股票（產業待確認）',amount=complete?value*pct/100:null;
+    addExposure(ticker,stockNames.get(ticker)||name,w.name,pct,amount,sector);
+    if(complete&&stockCode(ticker)&&sector!=='產業待確認'){tally(sectorAmounts,sector,amount);classified+=amount;}
+   }
+  }
+ }
+ const exposures=[...exposure.values()].sort((a,b)=>b.amount-a.amount||b.origins.length-a.origins.length);
+ const overlaps=exposures.filter(e=>e.origins.length>1);
+ const groupAmounts={};if(complete)for(const {group,value} of positions)tally(groupAmounts,group,value);
+ return {counts,groups,issues,funds,complete,total,qtyCount,sectorAmounts,classified,exposures,overlaps,groupAmounts,largest:complete?positions.reduce((a,b)=>!a||b.value>a.value?b:a,null):null};
+}
+function healthLine(parent,left,right,alert=false){const row=elt('div','health-line');row.append(elt('span','',left),elt('b',alert?'stale':'',right));parent.append(row);}
+function healthSection(parent,title){const e=elt('section','health-block');e.append(elt('h3','',title));parent.append(e);return e;}
+function openHoldingHealth(){
+ const rows=watch.filter(w=>categoryOf(w)==='holding'),q=prices(),latest=Object.values(markets).map(m=>m.date).sort().at(-1),d=healthPortfolio(rows,q,latest);
+ const body=$('healthBody');body.replaceChildren();
+ body.append(elt('p','muted','只分析「我的持股」，不包括觀察股。以下為組合風險檢視，非買賣指令或最大跌幅保證。'));
+ const top=healthSection(body,'配置概況');
+ healthLine(top,'持股檔數',rows.length+' 檔');healthLine(top,'已填持有股數',d.qtyCount+'／'+rows.length+' 檔');
+ if(d.complete){healthLine(top,'收盤估算市值',money(d.total));healthLine(top,'最大單一標的',d.largest.w.name+' '+ratioText(d.largest.value/d.total*100),d.largest.value/d.total>=.25);}
+ else top.append(elt('p','muted',rows.length?'需所有持股股數與最新收盤價才能計算完整市值權重；目前只按檔數檢查，不假設等權。':'先將股票或 ETF 加入我的持股。'));
+ for(const [k,n] of Object.entries(d.counts))healthLine(top,k,n+' 檔'+(d.complete?' · '+ratioText(d.groupAmounts[k]/d.total*100):''));
+ const sectors=healthSection(body,'產業集中度');
+ for(const [k,n] of Object.entries(d.groups).sort((a,b)=>b[1]-a[1]))healthLine(sectors,k,n+' 檔（直接持股）',n>=3);
+ if(!Object.keys(d.groups).length)sectors.append(elt('p','muted','未有可分類的直接個股。'));
+ if(d.complete){
+  for(const [k,n] of Object.entries(d.sectorAmounts).sort((a,b)=>b[1]-a[1]).slice(0,8))healthLine(sectors,k,'至少 '+ratioText(n/d.total*100),n/d.total>=.30);
+  healthLine(sectors,'未解析／非台股部分',ratioText(Math.max(0,1-d.classified/d.total)*100));sectors.append(elt('p','muted','直接持股加 ETF 已揭露的部分股票估算；未解析部分不重新分配。單一產業達30%僅為集中度提醒。'));
+ }else sectors.append(elt('p','muted','檔數不是實際曝險比率，填股數後才可計算。'));
+ const etf=healthSection(body,'ETF 與個股重疊');
+ if(!d.funds.length)etf.append(elt('p','muted','尚無 ETF／基金類持股。'));
+ for(const f of d.funds){const row=elt('p','detail');row.append(elt('b','',f.name+'：'),elt("span","",f.data?(f.fresh?f.data.rows.length+' 檔主要股票，占基金約 '+ratioText(f.coverage):'資料超過14天，暫停比對')+' · '+f.data.date+(f.data.effectiveDate?'（申購清單適用 '+f.data.effectiveDate+'）':''):'尚無可核對成分股'));if(fundHoldingURLs[f.code])row.append(elt("span","",' · '),sourceLink('投信來源',fundHoldingURLs[f.code]));etf.append(row);}
+ if(d.overlaps.length)for(const x of d.overlaps.slice(0,12)){const line=x.origins.map(o=>o.pct===100?o.origin+'（直接持有）':o.origin+' '+ratioText(o.pct)).join('、');healthLine(etf,x.name,d.complete?'至少 '+ratioText(x.amount/d.total*100):'已知重疊');etf.append(elt('p','muted',line));}
+ else if(d.funds.length)etf.append(elt('p','muted','在已取得的主要股票中，尚未發現重疊；不代表完整組合沒有重疊。'));
+ if(d.complete&&d.exposures.length){const e=d.exposures[0];healthLine(etf,'最大已知公司曝險',e.name+' 至少 '+ratioText(e.amount/d.total*100),e.amount/d.total>=.25);}
+ etf.append(elt('p','muted','僅比對已公開擷取的主要股票；未揭露的成分、現金、期貨及其他 ETF 未納入。ETF 權重會變動；不同日期／申購清單估算不等同即時持股。'));
+ const risk=healthSection(body,'財務與估值待確認');
+ const individual=rows.filter(w=>stockCode(w.code)).length;
+ healthLine(risk,'檢查個股',individual+' 檔');healthLine(risk,'高風險／其他待留意',d.issues.filter(x=>x.level==='高風險').length+'／'+d.issues.filter(x=>x.level!=='高風險').length+' 檔',d.issues.some(x=>x.level==='高風險'));
+ if(d.issues.length)for(const x of d.issues.sort((a,b)=>Number(b.level==='高風險')-Number(a.level==='高風險'))){const b=elt('button','health-risk-btn',x.name+' · '+x.level);b.onclick=()=>{$('healthDialog').close();openStockDetail(x.code)};risk.append(b,elt('p','muted',x.detail));}
+ else risk.append(elt('p','muted',rows.length?'已檢查的個股未列出明顯財務警示；ETF 不套用個股財務評分。':'沒有持股可檢查。'));
+ $('healthDialog').showModal();
+}
+function openHoldingShares(){
+ $('healthDialog').close();const body=$('sharesFields');body.replaceChildren();
+ for(const w of watch.filter(w=>categoryOf(w)==='holding')){const l=elt('label','',w.name+'（股數）'),i=elt('input','');i.type='text';i.inputMode='numeric';i.id='health-share-'+w.code;i.placeholder='未填';i.value=holdingQty(w)??'';l.append(i);body.append(l);}
+ $('sharesError').textContent='';$('sharesDialog').showModal();
+}
+function saveHoldingShares(){
+ const next=[];for(const w of watch){if(categoryOf(w)!=='holding'){next.push(w);continue;}const raw=$('health-share-'+w.code).value.trim(),n=Number(raw);if(raw&&(!/^\d+$/.test(raw)||!shareValid(n)))throw Error('請填正整數股數，最多1億股；留白表示未知。');const x={...w};if(raw)x.holdingShares=n;else delete x.holdingShares;next.push(x);}
+ if(!put(key,next))throw Error('股數儲存失敗，原清單保留。');watch=next;$('sharesDialog').close();render();openHoldingHealth();
+}
+
+initHealthData();
 function renderDual(w,p,stale,est){
  const a=elt('article','card'),top=elt('div','top');const title=elt('h2','',w.name);title.append(elt('small','stock-detail-code',' '+w.code));top.append(title);if(stale)top.append(elt('span','badge','行情待更新'));a.append(top);
  const quote=elt('div','quote'),left=elt('div',''),right=elt('small',stale?'stale':'');
@@ -1304,7 +1521,7 @@ function renderDual(w,p,stale,est){
  if(r.risk?.warning?.length)panel.append(elt('p','detail',r.risk.warning.slice(0,2).join('；')+'。價位達標不代表適合加碼。'));
  panel.append(elt('p','detail',r.model),elt('p','detail',r.note));
  if(!r.hideGap){const g=gapBoth(p?.p,r.fair,r.cheap,stale);if(g)panel.append(g);const t=targetGap(p?.p,r.cheap,stale);if(t)panel.append(elt('p','detail',t));}
- panel.append(renderReduction(w,p,stale,r,r.fair));
+ panel.append(renderConfidence(w,p,stale,r,est),renderReduction(w,p,stale,r,r.fair));
  const details=elt('details',''),summary=elt('summary','','查看評估依據');details.append(summary);
  if(est?.eps>0){const info=elt('p','detail','近四季 EPS 約 '+fmt.format(est.eps)+' 元 · '+est.date+' · ');info.append(sourceLink(est.statement?'FinMind 季度財報加總':'官方本益比反推',est.statement?'https://finmind.github.io/tutor/TaiwanMarket/Fundamental/':est.market==='twse'?'https://data.gov.tw/dataset/11764':'https://data.gov.tw/dataset/11373'));details.append(info);}
  if(r.source){const info=elt('p','detail',r.source.date+' · ');info.append(sourceLink(r.source.source,r.source.url));details.append(info);}
@@ -1350,6 +1567,7 @@ function stockGroup(category,q,latest){
   note.setAttribute?.('aria-label',holdingNote.trim()?'我的持股備註，已有內容':'我的持股備註');note.onclick=openHoldingNote;actions.append(note);
  }
  actions.append(add);head.append(heading,actions);group.append(head);
+ if(category==='holding'){const h=elt('button','health-launch','智慧持股健檢');h.type='button';h.onclick=openHoldingHealth;group.append(h);}
  const grid=elt('div','watch-grid');group.append(grid);
  if(!rows.length)grid.append(elt('p','muted empty-grid',category==='holding'?'尚未分類持股。可從觀察股點入後選「移至我的持股」。':'還沒有觀察股。點「＋ 加入」新增。'));
  for(const w of rows){const p=q.get(w.code),tile=stockTile(w,p,quoteStale(p,latest));tileNodes.set(w.code,tile);grid.append(tile);}
@@ -1417,7 +1635,7 @@ function renderForeign(w,p,stale){
  if(r.anchor)panel.append(elt('p','muted','固定回檔基準 '+money(r.anchor.value)+' · '+r.anchor.date+'；便宜參考折讓 '+r.discount+'%。不是折溢價，也不是內在價值。'));
  if(r.anchor&&!r.sameBasis)panel.append(elt('p','stale','價格基準可能不一致（例如分割或大幅變動）；請確認後重設，暫不試算回檔價。'));
  if(r.cheap&&p&&!stale&&!r.oldNav){panel.append(elt('p','gap',p.p<=r.cheap?'達回檔觀察門檻，仍需核對指數與匯率':'距回檔參考 '+gapFormat.format((r.cheap/p.p-1)*100)+'%（不是跌幅預測）'));}
- panel.append(renderReduction(w,p,stale,null,null));
+ panel.append(renderConfidence(w,p,stale),renderReduction(w,p,stale,null,null));
  const info=elt('details','');info.append(elt('summary','','查看指數估值與風險'));
  if(w.code==='00646'){
   if(r.idx){const src=elt('a','','State Street 指數資料');src.href=foreignSources.index;const pp=elt('p','muted','標普500指數｜'+r.idx.date+' · FY1 預估本益比 '+fmt.format(r.idx.forwardPE)+' 倍；歷史盈餘本益比 '+fmt.format(r.idx.trailingPE)+' 倍'+(r.indexFresh?'':'（資料較舊）')+' · ');pp.append(src);info.append(pp);}
@@ -1468,7 +1686,7 @@ function render(){
   }
   const gap=targetGap(p?.p,c,stale||navOld||est?.carried);
   if(gap)a.append(elt('p','gap'+(p.p<=c?' gap-reached':''),gap));
-  a.append(renderReduction(w,p,stale||!!navOld,null,f,true));
+  a.append(renderConfidence(w,p,stale||!!navOld),renderReduction(w,p,stale||!!navOld,null,f,true));
   const foot=elt('div','top'),text=p?((p.market==='twse'?'證交所':'櫃買中心')+' · '+p.date+(stale?'（非最新確認）':'')):'找不到可用收盤價';
   foot.append(elt('small',stale?'stale':'',text));const edit=elt('button','','設定價位');edit.onclick=()=>openEdit(w);foot.append(edit);a.append(foot);list.append(a);
  }
@@ -1487,16 +1705,18 @@ async function sync(force=false){
   }catch{good[m]=false}finally{clearTimeout(timeout);render()}
  }));
  try{
-  let done=0;await Promise.allSettled([quotes,Promise.allSettled([syncNav(),syncForeign()]),syncPE(),syncForecast(),syncAnnual(force),syncRisk(force),syncIndustries()].map(job=>Promise.resolve(job).finally(()=>{$('status').textContent='正在更新全部 '+watch.length+' 檔 · 已完成 '+(++done)+' / 7 項查詢…';})));
+  let done=0;await Promise.allSettled([quotes,Promise.allSettled([syncNav(),syncForeign()]),syncPE(),syncForecast(),syncAnnual(force),syncRisk(force),syncIndustries(),syncFundHoldings()].map(job=>Promise.resolve(job).finally(()=>{$('status').textContent='正在更新全部 '+watch.length+' 檔 · 已完成 '+(++done)+' / 8 項查詢…';})));
   put(ckey,markets);put(epsKey,epsCache);
   const q=prices(),latest=Object.values(markets).map(m=>m.date).sort().at(-1);let available=0,waiting=0,conditional=0,highRisk=0,lossRefs=0;
   for(const w of watch){const p=q.get(w.code),stale=quoteStale(p,latest);const r=autoStock(w)?singleStock(w,p,stale,stockEstimate(w,p)):null;const [f,c]=r?[r.fair,r.cheap]:targets(w,null);if(r?.turnaround){lossRefs++;if(r.risk?.level==='高')highRisk++;continue;}if(p&&f!=null&&c!=null){available++;if(stale||r?.hideGap||(auto(w)&&nav[w.code]?.date<p.date)||(foreignAuto(w)&&foreignEstimate(w,p,stale).oldNav))conditional++;if(r?.risk?.level==='高')highRisk++;}else waiting++;}
+  let historyChanged=false;for(const w of watch)if(autoStock(w)){const p=q.get(w.code);if(p&&!quoteStale(p,latest)){const r=singleStock(w,p,false,stockEstimate(w,p));historyChanged=recordValuation(w,p,r)||historyChanged;}}
+  if(historyChanged){const keep=new Set(watch.map(w=>w.code));valuationHistory=Object.fromEntries(Object.entries(valuationHistory).filter(([code])=>keep.has(code)));put(healthHistoryKey,valuationHistory);}
   $('status').textContent='全清單已檢查 '+watch.length+' 檔 · '+available+' 檔有試算價'+(conditional?'（其中 '+conditional+' 檔待核對條件）':'')+(lossRefs?' · '+lossRefs+' 檔虧損參考':'')+(waiting?' · '+waiting+' 檔待資料／設定':'')+(highRisk?' · '+highRisk+' 檔財務風險高':'')+'；收盤日 '+(latest||'待確認')+'。';
  }finally{pending=false;$('refresh').disabled=false;render();}
 }
 let navPending=false, pePending=false, methodTouched=false;
 async function syncPE(){
- if(pePending||!watch.some(autoStock))return;pePending=true;
+ if(pePending||!watch.some(w=>autoStock(w)||(stockCode(w.code)&&w.category==='holding')))return;pePending=true;
  await Promise.all(['twse','tpex'].map(async m=>{
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),15000);
   try{
@@ -1582,7 +1802,7 @@ $('form').onsubmit=e=>{
  const id=editing||exact?.[0];if(!id)return err('請選清單中的名稱或輸入可辨識的台股代號。');
  if(!editing&&watch.some(w=>w.code===id))return err('這檔已在股票清單；可點入股票切換分類。');
  if(!editing&&watch.length>=60)return err('股票清單合計最多 60 檔。');
- const prior=watch.find(x=>x.code===id);const w={code:id,name:names.get(id)||prior?.name,mode:$('mode').value,category:$('stock-category').value==='holding'?'holding':'watch'};if(prior?.cycle)w.cycle=prior.cycle;
+ const prior=watch.find(x=>x.code===id);const w={code:id,name:names.get(id)||prior?.name,mode:$('mode').value,category:$('stock-category').value==='holding'?'holding':'watch'};if(prior?.cycle)w.cycle=prior.cycle;if(holdingQty(prior))w.holdingShares=prior.holdingShares;
  if(w.mode==='nav'&&!Object.hasOwn(navSeed,id)&&!Object.hasOwn(foreignFunds,id))return err('這檔尚未確認為支援的海外ETF；請先更新全部以取得最新名錄，或使用自訂價位。');
  if(w.mode==='autope'&&!stockCode(id))return err('個股自動試算不適用這個標的，請選 ETF 自動試算或自訂。');
  if(w.mode==='manual'){w.autoOff=true;if(Object.hasOwn(foreignFunds,id))w.foreignAutoOff=true;}
@@ -1625,6 +1845,7 @@ function validateBackup(data){
   if(!w||typeof w!=='object'||!/^\d{4,6}[A-Z]?$/.test(w.code??'')||seen.has(w.code)||typeof w.name!=='string'||!w.name.trim()||w.name.length>60||!['manual','autope','nav','pe','yield'].includes(w.mode))throw Error('清單資料不正確');
   seen.add(w.code);
   const out={code:w.code,name:w.name,mode:w.mode};
+  if(w.holdingShares!=null){if(!shareValid(w.holdingShares))throw Error('持有股數格式不正確');out.holdingShares=w.holdingShares;}
   if(w.autoOff===true)out.autoOff=true;
   if(w.foreignAutoOff===true)out.foreignAutoOff=true;
   if(w.category!=null){if(!['holding','watch'].includes(w.category))throw Error('股票分類不正確');out.category=w.category;}
@@ -1711,6 +1932,10 @@ $('exportWatch').onclick=()=>downloadBackup(backupData(),'台股價位觀察_備
 $('exportBeforeImport').hidden=!read(key+'-before-import-v1');
 $('exportBeforeImport').onclick=()=>{const backup=read(key+'-before-import-v1');if(backup)downloadBackup(backup,'台股價位觀察_匯入前備份_');};
 
+$('healthClose').onclick=()=>$('healthDialog').close();
+$('editHoldingShares').onclick=openHoldingShares;
+$('sharesClose').onclick=()=>{$('sharesDialog').close();openHoldingHealth()};
+$('sharesForm').onsubmit=e=>{e.preventDefault();try{saveHoldingShares()}catch(err){$('sharesError').textContent=err.message;}};
 $('backToList').onclick=closeStockDetail;
 $('moveCategory').onclick=()=>{if(selectedStock)moveCategory(selectedStock);};
 if(typeof window!=='undefined'&&typeof history!=='undefined'){try{if(history.state?.stockDetail)history.replaceState({},'')}catch{}window.addEventListener('popstate',handleStockHistory);}
@@ -1727,7 +1952,7 @@ function initVersionUpdates(){
  const initial=releaseSignature(document),currentHash=releaseHash(initial),guardKey=key+'-version-reload';
  const status=$('version-state'),button=$('version-check');
  let checking=false,lastCheck=0,pendingHash=null,importing=false,lastAction=0,reloading=false,pickerId=0;
- const busy=()=>document.hidden||$('editor').open||$('holdingNoteDialog').open||$('importDialog').open||importing||Date.now()-lastAction<1800;
+ const busy=()=>document.hidden||$('editor').open||$('holdingNoteDialog').open||$('importDialog').open||$('healthDialog').open||$('sharesDialog').open||importing||Date.now()-lastAction<1800;
  const show=(s)=>{status.textContent=s};
  const navigate=()=>{
   if(!pendingHash||reloading||busy())return;
@@ -1757,11 +1982,11 @@ function initVersionUpdates(){
    const next=new DOMParser().parseFromString(html,'text/html');
    if(next.title!=='台股價位觀察'||!next.querySelector('meta[name="app-auto-version"]')||!next.getElementById('cards')||!next.getElementById('editor'))throw Error('unexpected page');
    const remote=releaseSignature(next);
-   if(remote===initial){pendingHash=null;show('第 30 版 · 免費版 · '+currentHash.slice(0,6)+' · 已是最新版');return;}
+   if(remote===initial){pendingHash=null;show('第 31 版 · 免費版 · '+currentHash.slice(0,6)+' · 已是最新版');return;}
    pendingHash=releaseHash(remote);
    if(force){const url=new URL(location.href);if(url.searchParams.get('appv')===pendingHash){url.searchParams.delete('appv');url.searchParams.delete('_reload');try{history.replaceState(null,'',url.href)}catch{}}try{localStorage.removeItem(guardKey)}catch{}}
    show('偵測到新版，編輯完成後自動載入');navigate();
-  }catch{if(!pendingHash)show('第 30 版 · 免費版 · '+currentHash.slice(0,6)+' · 暫無法檢查新版');}
+  }catch{if(!pendingHash)show('第 31 版 · 免費版 · '+currentHash.slice(0,6)+' · 暫無法檢查新版');}
   finally{clearTimeout(timeout);checking=false;}
  }
  button.onclick=()=>void checkVersion(true);
@@ -1778,7 +2003,7 @@ function initVersionUpdates(){
  window.addEventListener('focus',onResume);
  $('editor').addEventListener('close',()=>{lastAction=Date.now();if(pendingHash)show('新版就緒，稍候自動載入')});
  setInterval(()=>{if(!document.hidden){if(pendingHash)navigate();else if(Date.now()-lastCheck>60000)void checkVersion()}},2500);
- show('第 30 版 · 免費版 · '+currentHash.slice(0,6)+' · 自動檢查新版');void checkVersion();
+ show('第 31 版 · 免費版 · '+currentHash.slice(0,6)+' · 自動檢查新版');void checkVersion();
 }
 initVersionUpdates();
 initForeign();mergeNav(read(nkey));render();sync();
